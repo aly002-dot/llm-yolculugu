@@ -20,8 +20,9 @@ import sys
 import time
 from pathlib import Path
 
-import anthropic
 from dotenv import load_dotenv
+from google import genai
+from google.genai import errors, types
 
 # ----------------------------------------------------------------- Ayarlar
 
@@ -34,7 +35,7 @@ DENEY_SICAKLIKLARI = (0.0, 0.5, 1.0)
 EN_AZ_KELIME = 40                   # Bundan kısa metni özetlemenin anlamı yok
 PARCALAMA_SINIRI = 15_000           # Karakter. Daha uzun metinler parça parça özetlenir
 PARCA_BOYU = 8_000                  # Her parçanın en fazla karakter sayısı
-MAX_TOKENS = 2_000
+MAX_TOKENS = 4_096
 
 ARA_OZET_PROMPTU = (
     "Aşağıdaki metin, uzun bir ders notunun {sira}/{toplam}. parçası. "
@@ -43,9 +44,10 @@ ARA_OZET_PROMPTU = (
 )
 
 load_dotenv(KOK / ".env")
-if os.environ.get("ANTHROPIC_API_KEY") == "":
-    del os.environ["ANTHROPIC_API_KEY"]  # Boş anahtar "ant auth login" girişini engellemesin
-MODEL = os.environ.get("LLM_MODEL") or "claude-haiku-4-5"
+for _ad in ("GEMINI_API_KEY", "GOOGLE_API_KEY"):
+    if os.environ.get(_ad) == "":
+        del os.environ[_ad]  # .env'de boş bırakılmış satır hata vermesin
+MODEL = os.environ.get("LLM_MODEL") or "gemini-2.5-flash-lite"
 
 # ------------------------------------------------------- Terminal renkleri
 # Üç renk: camgöbeği = başlık/uyarı, yeşil = başarılı, kırmızı = hata
@@ -187,23 +189,35 @@ def duzenle(ozet: str) -> str:
 # ------------------------------------------------------------- Model çağrısı
 
 
-def modele_sor(istemci: anthropic.Anthropic, sistem: str, kullanici: str, sicaklik: float) -> str:
-    yanit = istemci.messages.create(
+def istemci_olustur() -> genai.Client:
+    """Gemini istemcisi. Ücretsiz sürümün dakika sınırına takılırsa bekleyip tekrar dener."""
+    try:
+        return genai.Client(http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
+            attempts=6, initial_delay=5, max_delay=60, http_status_codes=[429, 500, 502, 503, 504])))
+    except ValueError:
+        raise AracHatasi("Gemini API anahtarı bulunamadı. .env dosyasına GEMINI_API_KEY satırını ekle "
+                         "(ana klasördeki README.md > Kurulum).")
+
+
+def modele_sor(istemci: genai.Client, sistem: str, kullanici: str, sicaklik: float) -> str:
+    yanit = istemci.models.generate_content(
         model=MODEL,
-        max_tokens=MAX_TOKENS,
-        system=sistem,
-        messages=[{"role": "user", "content": kullanici}],
-        # Bu SDK sürümünde (1.x) temperature ayrı bir parametre değil; extra_body ile gidiyor.
-        extra_body={"temperature": sicaklik},
+        contents=kullanici,
+        config=types.GenerateContentConfig(
+            system_instruction=sistem,
+            temperature=sicaklik,
+            max_output_tokens=MAX_TOKENS,
+        ),
     )
-    if yanit.stop_reason == "refusal":
-        raise AracHatasi("Model bu metni özetlemeyi reddetti.")
-    if yanit.stop_reason == "max_tokens":
+    metin = (yanit.text or "").strip()
+    if not metin:
+        raise AracHatasi("Model boş cevap döndürdü (güvenlik filtresine takılmış olabilir).")
+    if yanit.candidates and yanit.candidates[0].finish_reason == types.FinishReason.MAX_TOKENS:
         uyari("Özet uzunluk sınırına takıldı, son kısmı eksik olabilir.")
-    return "".join(b.text for b in yanit.content if b.type == "text").strip()
+    return metin
 
 
-def ozetle(istemci: anthropic.Anthropic, metin: str, sicaklik: float, sessiz: bool = False) -> str:
+def ozetle(istemci: genai.Client, metin: str, sicaklik: float, sessiz: bool = False) -> str:
     sistem = PROMPT_DOSYASI.read_text(encoding="utf-8")
     alt, ust = hedef_uzunluk(kelime_say(metin))
 
@@ -222,24 +236,20 @@ def ozetle(istemci: anthropic.Anthropic, metin: str, sicaklik: float, sessiz: bo
     return duzenle(modele_sor(istemci, sistem, kullanici, sicaklik))
 
 
-def api_hatasini_acikla(e: Exception) -> str:
-    if isinstance(e, anthropic.AuthenticationError):
-        return "API anahtarı geçersiz. .env dosyasındaki ANTHROPIC_API_KEY değerini kontrol et."
-    if isinstance(e, anthropic.PermissionDeniedError):
-        return "Bu API anahtarının bu işlem için izni yok."
-    if isinstance(e, anthropic.NotFoundError):
-        return f'"{MODEL}" modeli bulunamadı. .env dosyasındaki LLM_MODEL değerini kontrol et.'
-    if isinstance(e, anthropic.RateLimitError):
-        return "Çok sık istek gönderildi. Bir dakika bekleyip tekrar dene."
-    if isinstance(e, anthropic.BadRequestError):
-        if "credit balance" in str(e).lower():
-            return "Anthropic hesabında kredi yok. Console > Billing bölümünden kredi yükle."
-        return f"İstek reddedildi: {e.message}"
-    if isinstance(e, anthropic.APIStatusError):
-        return f"API hatası ({e.status_code}): {e.message}"
-    if isinstance(e, anthropic.APIConnectionError):
-        return "API'ye ulaşılamadı. İnternet bağlantını kontrol et."
-    return f"Beklenmeyen hata: {e}"
+def api_hatasini_acikla(e: errors.APIError) -> str:
+    mesaj = (e.message or "").lower()
+    if e.code == 400 and "api key" in mesaj:
+        return "API anahtarı geçersiz. .env dosyasındaki GEMINI_API_KEY değerini kontrol et."
+    if e.code == 403:
+        return "Bu API anahtarının izni yok. Anahtarı aistudio.google.com/apikey adresinden yeniden oluştur."
+    if e.code == 404:
+        return f'"{MODEL}" modeli bulunamadı. .env dosyasındaki LLM_MODEL satırıyla başka bir model dene.'
+    if e.code == 429:
+        return ("Ücretsiz kullanım sınırına takıldın. Dakikalık sınırsa birkaç dakika bekleyip tekrar dene. "
+                "Günlük sınırsa ertesi gün sıfırlanır ya da .env dosyasında başka bir model dene.")
+    if e.code >= 500:
+        return f"Google tarafında geçici bir sorun var ({e.code}). Biraz sonra tekrar dene."
+    return f"API hatası ({e.code}): {e.message}"
 
 # ------------------------------------------------------------- Çalıştırma
 
@@ -308,7 +318,7 @@ def main() -> None:
         if okuma_uyarisi:
             uyari(okuma_uyarisi)
 
-        istemci = anthropic.Anthropic()
+        istemci = istemci_olustur()
         if args.deney:
             deney_yap(istemci, args.dosya, metin)
         else:
@@ -316,17 +326,17 @@ def main() -> None:
 
     except AracHatasi as e:
         cik(str(e))
-    except anthropic.APIError as e:
+    except errors.APIError as e:
         print()
         cik(api_hatasini_acikla(e))
-    except TypeError as e:
-        if "authentication method" not in str(e):
-            raise
-        print()
-        cik("API erişimi ayarlanmamış. Ana klasördeki README.md > Kurulum adımını yap.")
     except KeyboardInterrupt:
         print("\nDurduruldu.")
         sys.exit(130)
+    except Exception as e:
+        if type(e).__module__.split(".")[0] in ("httpx", "httpx2", "httpcore", "httpcore2", "requests", "urllib3"):
+            print()
+            cik("Google'a ulaşılamadı. İnternet bağlantını kontrol et.")
+        raise
 
 
 if __name__ == "__main__":

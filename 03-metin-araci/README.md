@@ -65,6 +65,8 @@ python ozetle.py ornekler/01-fotosentez.txt --deney
 | 0.5 | | |
 | 1 | | |
 
+> Üç özet birebir aynı çıkarsa model temperature ayarını yok sayıyor olabilir. Bunu da tabloya not et.
+
 **Seçtiğim değer: 0**
 
 > **TASLAK:** Kendi cümlelerinle yaz.

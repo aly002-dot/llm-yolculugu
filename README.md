@@ -15,17 +15,18 @@ LLM Proje Yol Haritası kapsamında yaptığım projeler.
 pip install -r requirements.txt
 ```
 
-**2. API erişimini ayarla.** Aşağıdaki iki yoldan birini seç:
+**2. Ücretsiz Gemini API anahtarını al**
 
-- **A) `ant auth login`:** Anthropic'in komut satırı aracıyla tarayıcıdan giriş yaparsın, anahtar gerekmez. Windows için `ant` aracı [GitHub sürümler sayfasında](https://github.com/anthropics/anthropic-cli/releases) zip olarak bulunuyor.
-- **B) API anahtarı:** Anahtarı [platform.claude.com/keys/api-keys](https://platform.claude.com/keys/api-keys) adresinden oluştur. `.env.example` dosyasını kopyalayıp adını `.env` yap ve anahtarı içine yapıştır.
+1. Google hesabınla [aistudio.google.com/apikey](https://aistudio.google.com/apikey) adresine gir ve **Create API key** ile bir anahtar oluştur. Kredi kartı gerekmez.
+2. `.env.example` dosyasını kopyala ve kopyanın adını `.env` yap.
+3. `.env` dosyasındaki `GEMINI_API_KEY=` satırına anahtarı yapıştır.
 
-API kullanımı claude.ai aboneliğinden ayrı olarak, Anthropic Console hesabından ücretlendirilir. İki projenin tüm testleri birlikte 1 doları geçmez.
+## Model seçimi
 
-## Model ve sürüm seçimi
-
-- **Model: `claude-haiku-4-5`.** İki projede de temperature deneyi var. Anthropic'in Claude 4.7 ve sonrası modelleri temperature ayarını kabul etmiyor, Haiku 4.5 ise kabul ediyor. Hızlı ve ucuz olması da ek bir avantaj. İstersen modeli `.env` dosyasındaki `LLM_MODEL` satırıyla değiştirebilirsin.
-- **Python paketi: `anthropic` 1.x.** 2.x sürümleri yeni API sürümünü kullanıyor ve orada temperature tamamen kaldırıldı. 1.x sürümünde temperature değeri `extra_body` ile gönderiliyor.
+- **Model: `gemini-2.5-flash-lite`.** Ücretsiz ve hızlı bir model. İki projede de temperature deneyi var; Google'ın belgelerine göre Gemini 3.6 ve sonrası modeller temperature ayarını yok sayıyor, bu yüzden daha eski bir model seçtim.
+- **Model değiştirmek:** `.env` dosyasındaki `LLM_MODEL` satırıyla başka bir model seçebilirsin. Seçtiğin model temperature ayarını yok sayıyorsa deneylerde fark çıkmaz; bu da not edilecek bir sonuçtur.
+- **Ücretsiz sürümün sınırları:** Dakikada ve günde gönderilebilecek istek sayısı sınırlı. Sınıra takılırsan program kendiliğinden bekleyip tekrar dener, bu yüzden bazen birkaç dakika durmuş gibi görünebilir.
+- **Gizlilik:** Ücretsiz sürümde gönderilen metinleri Google kendi ürünlerini geliştirmek için kullanabiliyor. Kişisel bilgi içeren metin gönderme.
 
 ## Klasör yapısı
 
@@ -43,7 +44,7 @@ llm-yolculugu/
 │   ├── prompt_gunlugu.md    prompt iyileştirme kaydı
 │   └── ornekler/            örnek ders notları ve özetler
 ├── requirements.txt
-└── .env.example             API anahtarı şablonu
+└── .env.example             Gemini API anahtarı şablonu
 ```
 
 ## VS Code ile çalışmak

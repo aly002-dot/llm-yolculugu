@@ -6,7 +6,7 @@ her promptun kaç örnekte doğru cevap verdiğini ölçer.
 
 Kullanım:
     python calistir.py            Ana test (temperature 0)  -> sonuclar.csv, detay.csv
-    python calistir.py --tekrar   Her promptu iki kez çalıştırıp cevapların
+    python calistir.py --tekrar   Promptları iki kez çalıştırıp cevapların
                                   değişip değişmediğine bakar -> tekrar_testi.csv
 """
 
@@ -19,8 +19,9 @@ import sys
 import time
 from pathlib import Path
 
-import anthropic
 from dotenv import load_dotenv
+from google import genai
+from google.genai import errors, types
 
 # ----------------------------------------------------------------- Ayarlar
 
@@ -42,12 +43,16 @@ PROMPT_ADLARI = {
 }
 ANA_TEST_SICAKLIGI = 0.0          # Ölçümde tutarlılık istiyoruz
 TEKRAR_SICAKLIKLARI = (0.0, 1.0)  # Rastgeleliği görmek için iki uç değer
-MAX_TOKENS = 300
+# Tekrar testinde iki prompt yeterli: biri serbest cevaplı, biri tek kelimelik.
+# (Ücretsiz sürümün günlük istek sınırını da korur.)
+TEKRAR_PROMPTLARI = ("Kısa", "Formatlı")
+MAX_TOKENS = 1024
 
 load_dotenv(KOK / ".env")
-if os.environ.get("ANTHROPIC_API_KEY") == "":
-    del os.environ["ANTHROPIC_API_KEY"]  # Boş anahtar "ant auth login" girişini engellemesin
-MODEL = os.environ.get("LLM_MODEL") or "claude-haiku-4-5"
+for _ad in ("GEMINI_API_KEY", "GOOGLE_API_KEY"):
+    if os.environ.get(_ad) == "":
+        del os.environ[_ad]  # .env'de boş bırakılmış satır hata vermesin
+MODEL = os.environ.get("LLM_MODEL") or "gemini-2.5-flash-lite"
 
 # ------------------------------------------------------- Terminal renkleri
 # Üç renk: camgöbeği = başlık/bilgi, yeşil = doğru/başarılı, kırmızı = yanlış/hata
@@ -152,35 +157,38 @@ def promptlari_yukle() -> list[tuple[str, str]]:
 # ------------------------------------------------------------- Model çağrısı
 
 
-def modele_sor(istemci: anthropic.Anthropic, prompt: str, sicaklik: float) -> str:
-    yanit = istemci.messages.create(
+def istemci_olustur() -> genai.Client:
+    """Gemini istemcisi. Ücretsiz sürümün dakika sınırına takılırsa bekleyip tekrar dener."""
+    try:
+        return genai.Client(http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
+            attempts=6, initial_delay=5, max_delay=60, http_status_codes=[429, 500, 502, 503, 504])))
+    except ValueError:
+        cik("Gemini API anahtarı bulunamadı. .env dosyasına GEMINI_API_KEY satırını ekle (README.md > Kurulum).")
+
+
+def modele_sor(istemci: genai.Client, prompt: str, sicaklik: float) -> str:
+    yanit = istemci.models.generate_content(
         model=MODEL,
-        max_tokens=MAX_TOKENS,
-        messages=[{"role": "user", "content": prompt}],
-        # Bu SDK sürümünde (1.x) temperature ayrı bir parametre değil; extra_body ile gidiyor.
-        extra_body={"temperature": sicaklik},
+        contents=prompt,
+        config=types.GenerateContentConfig(temperature=sicaklik, max_output_tokens=MAX_TOKENS),
     )
-    return "".join(b.text for b in yanit.content if b.type == "text").strip()
+    return (yanit.text or "").strip()
 
 
-def api_hatasini_acikla(e: Exception) -> str:
-    if isinstance(e, anthropic.AuthenticationError):
-        return "API anahtarı geçersiz. .env dosyasındaki ANTHROPIC_API_KEY değerini kontrol et."
-    if isinstance(e, anthropic.PermissionDeniedError):
-        return "Bu API anahtarının bu işlem için izni yok."
-    if isinstance(e, anthropic.NotFoundError):
-        return f'"{MODEL}" modeli bulunamadı. .env dosyasındaki LLM_MODEL değerini kontrol et.'
-    if isinstance(e, anthropic.RateLimitError):
-        return "Çok sık istek gönderildi. Bir dakika bekleyip tekrar dene."
-    if isinstance(e, anthropic.BadRequestError):
-        if "credit balance" in str(e).lower():
-            return "Anthropic hesabında kredi yok. Console > Billing bölümünden kredi yükle."
-        return f"İstek reddedildi: {e.message}"
-    if isinstance(e, anthropic.APIStatusError):
-        return f"API hatası ({e.status_code}): {e.message}"
-    if isinstance(e, anthropic.APIConnectionError):
-        return "API'ye ulaşılamadı. İnternet bağlantını kontrol et."
-    return f"Beklenmeyen hata: {e}"
+def api_hatasini_acikla(e: errors.APIError) -> str:
+    mesaj = (e.message or "").lower()
+    if e.code == 400 and "api key" in mesaj:
+        return "API anahtarı geçersiz. .env dosyasındaki GEMINI_API_KEY değerini kontrol et."
+    if e.code == 403:
+        return "Bu API anahtarının izni yok. Anahtarı aistudio.google.com/apikey adresinden yeniden oluştur."
+    if e.code == 404:
+        return f'"{MODEL}" modeli bulunamadı. .env dosyasındaki LLM_MODEL satırıyla başka bir model dene.'
+    if e.code == 429:
+        return ("Ücretsiz kullanım sınırına takıldın. Dakikalık sınırsa birkaç dakika bekleyip tekrar dene. "
+                "Günlük sınırsa ertesi gün sıfırlanır ya da .env dosyasında başka bir model dene.")
+    if e.code >= 500:
+        return f"Google tarafında geçici bir sorun var ({e.code}). Biraz sonra tekrar dene."
+    return f"API hatası ({e.code}): {e.message}"
 
 # -------------------------------------------------------- Dosyaya yazma
 
@@ -208,10 +216,11 @@ def bulgulari_guncelle(isaret: str, icerik: str) -> None:
 # ------------------------------------------------------------ Ana test
 
 
-def ana_test(istemci: anthropic.Anthropic, ornekler: list[dict], promptlar: list[tuple[str, str]]) -> None:
+def ana_test(istemci: genai.Client, ornekler: list[dict], promptlar: list[tuple[str, str]]) -> None:
     n = len(ornekler)
     print(baslik("Prompt Mühendisliği Atölyesi · Ana test"))
-    print(soluk(f"{len(promptlar)} prompt × {n} başlık · model {MODEL} · temperature {ANA_TEST_SICAKLIGI:g}\n"))
+    print(soluk(f"{len(promptlar)} prompt × {n} başlık · model {MODEL} · temperature {ANA_TEST_SICAKLIGI:g}"))
+    print(soluk("Ücretsiz sürümün dakika sınırına takılırsa program kendiliğinden bekler.\n"))
 
     detay, ozet, tablo = [], [], []
     for ad, sablon in promptlar:
@@ -274,16 +283,17 @@ def ana_test(istemci: anthropic.Anthropic, ornekler: list[dict], promptlar: list
 # --------------------------------------------------------- Tekrar testi
 
 
-def tekrar_testi(istemci: anthropic.Anthropic, ornekler: list[dict], promptlar: list[tuple[str, str]]) -> None:
+def tekrar_testi(istemci: genai.Client, ornekler: list[dict], promptlar: list[tuple[str, str]]) -> None:
+    secilen = [p for p in promptlar if p[0] in TEKRAR_PROMPTLARI] or promptlar
     n = len(ornekler)
-    cagri = len(TEKRAR_SICAKLIKLARI) * len(promptlar) * n * 2
+    cagri = len(TEKRAR_SICAKLIKLARI) * len(secilen) * n * 2
     print(baslik("Prompt Mühendisliği Atölyesi · Tekrar testi"))
-    print(soluk(f"Her prompt iki kez çalışır, cevaplar karşılaştırılır · {cagri} istek, birkaç dakika sürer\n"))
+    print(soluk(f"Her prompt iki kez çalışır, cevaplar karşılaştırılır · {cagri} istek, birkaç dakika sürebilir\n"))
 
     satirlar, tablo = [], []
     for sicaklik in TEKRAR_SICAKLIKLARI:
         print(baslik(f"  Temperature {sicaklik:g}"))
-        for ad, sablon in promptlar:
+        for ad, sablon in secilen:
             print(f"    {ad:<20}", end="", flush=True)
             metni_degisen = kategorisi_degisen = 0
             for o in ornekler:
@@ -323,29 +333,29 @@ def main() -> None:
     ayristirici = argparse.ArgumentParser(
         description="Aynı haber başlıklarını 4 farklı promptla sınıflandırıp sonuçları karşılaştırır.")
     ayristirici.add_argument("--tekrar", action="store_true",
-                             help="her promptu iki kez çalıştırıp cevapların değişip değişmediğini ölçer")
+                             help="promptları iki kez çalıştırıp cevapların değişip değişmediğini ölçer")
     args = ayristirici.parse_args()
 
     ornekler = ornekleri_yukle(etiket_gerekli=not args.tekrar)
     promptlar = promptlari_yukle()
-    istemci = anthropic.Anthropic()
+    istemci = istemci_olustur()
 
     try:
         if args.tekrar:
             tekrar_testi(istemci, ornekler, promptlar)
         else:
             ana_test(istemci, ornekler, promptlar)
-    except anthropic.APIError as e:
+    except errors.APIError as e:
         print()
         cik(api_hatasini_acikla(e))
-    except TypeError as e:
-        if "authentication method" not in str(e):
-            raise
-        print()
-        cik("API erişimi ayarlanmamış. Ana klasördeki README.md > Kurulum adımını yap.")
     except KeyboardInterrupt:
         print("\nDurduruldu.")
         sys.exit(130)
+    except Exception as e:
+        if type(e).__module__.split(".")[0] in ("httpx", "httpx2", "httpcore", "httpcore2", "requests", "urllib3"):
+            print()
+            cik("Google'a ulaşılamadı. İnternet bağlantını kontrol et.")
+        raise
 
 
 if __name__ == "__main__":
