@@ -1,0 +1,40 @@
+FİZİK 1 – NEWTON'UN HAREKET YASALARI
+
+kuvvet: cisimlerin hareket durumunu değiştiren etki. vektörel bir büyüklük (yönü var). birimi Newton (N). 1 N = 1 kg·m/s²
+net kuvvet: cisme etki eden tüm kuvvetlerin vektörel toplamı
+
+1. Yasa – Eylemsizlik
+bir cisme etki eden net kuvvet sıfırsa, cisim duruyorsa durmaya, hareket ediyorsa SABİT HIZLA doğrusal hareketine devam eder.
+- eylemsizlik = cismin hareket durumunu koruma eğilimi. kütle ne kadar büyükse eylemsizlik o kadar büyük
+- örnek: otobüs aniden fren yapınca yolcuların öne savrulması, emniyet kemeri
+- dikkat: net kuvvet sıfır ≠ cisim duruyor. sabit hızla da gidiyor olabilir!
+
+2. Yasa – Temel prensip
+F_net = m · a
+net kuvvet ivme ile doğru orantılı, ivmenin yönü net kuvvetle aynı
+aynı kuvvette kütle artarsa ivme azalır
+ağırlık da bu yasadan: G = m · g (g ≈ 9,8 m/s², problemlerde genelde 10 alıyoruz)
+kütle ≠ ağırlık!! kütle değişmez (kg), ağırlık bir kuvvet (N). Ay'da ağırlık azalır, kütle aynı kalır
+
+3. Yasa – Etki-tepki
+bir cisim diğerine kuvvet uygularsa, ikinci cisim de birinciye eşit büyüklükte ve zıt yönde kuvvet uygular.
+- etki ve tepki FARKLI cisimlere etki eder, bu yüzden birbirini götürmez (dengelemez)
+- örnekler: roket gazı geriye iter, gaz da roketi ileri iter / yürürken ayağımızla yeri geriye iteriz / silahın geri tepmesi
+
+Sürtünme kuvveti
+hareketi zorlaştıran, harekete zıt yönde kuvvet
+Fs = k · N  (k: sürtünme katsayısı, N: yüzeyin tepki kuvveti; yatay düzlemde N = m·g)
+sürtünme yüzeyin cinsine bağlı, yüzey alanına bağlı değil
+
+Örnek soru (derste çözdük):
+5 kg'lık kutu yatay zeminde 20 N'luk yatay kuvvetle çekiliyor.
+a) sürtünme yok → a = F/m = 20/5 = 4 m/s²
+b) sürtünme katsayısı 0,2 (g = 10 m/s²) → N = 5·10 = 50 N, Fs = 0,2·50 = 10 N
+F_net = 20 − 10 = 10 N → a = 10/5 = 2 m/s²
+
+Problem çözme adımları (hoca tavsiyesi)
+1. cismi çiz, tüm kuvvetleri okla göster (serbest cisim diyagramı)
+2. yön seç (genelde hareket yönü +)
+3. net kuvveti bul
+4. F_net = m·a yaz ve çöz
+5. birimleri kontrol et

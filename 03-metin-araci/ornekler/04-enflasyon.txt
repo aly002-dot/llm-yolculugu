@@ -1,0 +1,34 @@
+İKTİSADA GİRİŞ – ENFLASYON (7. ders)
+
+Enflasyon: fiyatlar genel düzeyinin SÜREKLİ artması. tek bir malın fiyatının artması enflasyon değil! genel ve sürekli olmalı.
+→ paranın satın alma gücü düşer
+
+Ölçüm:
+TÜFE (Tüketici Fiyat Endeksi): hanelerin aldığı mal ve hizmetlerden oluşan bir sepetin fiyat değişimi. Türkiye'de TÜİK hesaplıyor, aylık yayınlanıyor.
+ÜFE (Üretici Fiyat Endeksi): üreticilerin sattığı ürünlerin fiyatları. ÜFE'deki artış genelde sonra TÜFE'ye yansıyor.
+enflasyon oranı = (bu dönemin endeksi − önceki dönemin endeksi) / önceki dönemin endeksi × 100
+örn: endeks 200'den 230'a çıktıysa enflasyon = 30/200 × 100 = %15
+
+Türleri / nedenleri
+1. talep enflasyonu: toplam talep, üretim kapasitesinden hızlı artarsa. sebepleri: para arzının artması, kamu harcamalarının artması, kredilerin ucuzlaması. "çok para az mal peşinde"
+2. maliyet enflasyonu: üretim maliyetleri artınca (petrol, enerji fiyatı, ücretler, döviz kuru artışı → ithal girdi pahalanır). üretici maliyeti fiyata yansıtır
+3. beklenti (atalet) enflasyonu: insanlar fiyatların artacağını bekleyince şimdiden fiyat ve ücret artırır, enflasyon kendini besler
+
+Kavramlar:
+- hiperenflasyon: çok yüksek ve kontrolden çıkmış enflasyon (bir tanıma göre aylık %50'nin üzeri). örn. 1920'ler Almanya, 2000'ler Zimbabve
+- deflasyon: fiyatlar genel düzeyinin düşmesi. iyi gibi görünür ama talep azalır, insanlar alışverişi erteler, ekonomi durgunlaşabilir
+- dezenflasyon: enflasyon oranının düşmesi (fiyatlar hâlâ artıyor ama daha yavaş!) – deflasyonla karıştırma
+- stagflasyon: durgunluk + yüksek enflasyon aynı anda (1970'ler petrol krizleri)
+
+Kimler kaybeder, kimler kazanır?
+kaybedenler: sabit gelirliler (maaşlı çalışan, emekli), alacaklılar, nakit tutanlar / tasarruf sahipleri
+kazananlar: borçlular (borcun reel değeri azalır), reel varlık (ev, arsa, altın) sahipleri
+ayrıca belirsizlik artar → yatırım planlaması zorlaşır
+
+Reel faiz ≈ nominal faiz − enflasyon (Fisher denklemi, yaklaşık hali)
+örn: mevduat faizi %40, enflasyon %50 ise reel faiz ≈ −%10 → parayı bankada tutan aslında kaybediyor
+
+Enflasyonla mücadele
+- para politikası (merkez bankası): politika faizini artırmak → krediler pahalanır, talep azalır. para arzını kısmak
+- maliye politikası (hükümet): kamu harcamalarını azaltmak, vergileri artırmak → talep azalır
+- maliyet enflasyonunda faiz artırımı tek başına yetmeyebilir, verimlilik ve arz tarafı önlemleri gerekir

@@ -1,0 +1,44 @@
+BİYOLOJİ – FOTOSENTEZ (3. hafta ders notu)
+
+Fotosentez = bitkilerin, alglerin ve bazı bakterilerin ışık enerjisini kullanarak inorganik maddelerden (CO2 ve su) organik madde (glikoz) üretmesi. Işık enerjisi → kimyasal bağ enerjisine dönüşüyor. Dünyadaki besin zincirinin ve atmosferdeki oksijenin temel kaynağı.
+
+Genel denklem:
+6CO2 + 6H2O → (ışık + klorofil) → C6H12O6 + 6O2
+
+Hoca özellikle vurguladı: açığa çıkan O2 sudan geliyor, CO2'den DEĞİL! (izotoplu su deneyleriyle gösterilmiş)
+
+Nerede oluyor?
+- Kloroplast. Yapraklarda en çok mezofil hücrelerinde.
+- Kloroplastın içinde tilakoit denilen zar keseleri var, üst üste dizilince grana oluşuyor.
+- Tilakoitlerin dışındaki sıvı kısım = stroma.
+- Klorofil tilakoit zarında. Klorofil en çok mavi ve kırmızı ışığı soğurur, yeşili yansıtır → bu yüzden yapraklar yeşil görünür.
+
+İki evre var:
+
+1) Işığa bağımlı tepkimeler (tilakoit zarında)
+ışık klorofili uyarır → elektronlar yüksek enerji düzeyine çıkar
+suyun fotolizi: su parçalanır, O2 açığa çıkar, H+ ve elektron sağlanır
+ürünler: ATP ve NADPH (bunlar 2. evrede kullanılacak)
+ATP üretimine fotofosforilasyon deniyor
+
+2) Işıktan bağımsız tepkimeler = Calvin döngüsü (stromada)
+- CO2 tutulması (karbon fiksasyonu). Bu işi yapan enzim RuBisCO, dünyada en bol bulunan enzim olduğu söyleniyor.
+- CO2, RuBP (5 karbonlu) ile birleşiyor
+- 1. evreden gelen ATP + NADPH harcanarak G3P (gliseraldehit-3-fosfat) oluşuyor → glikoz ve diğer organik maddeler buradan
+- RuBP yeniden oluşturuluyor, döngü devam ediyor
+NOT: "ışıktan bağımsız" demek karanlıkta oluyor demek değil!! Işıklı ortamda da oluyor, sadece ışığı doğrudan kullanmıyor. Ama ATP ve NADPH bitince durur → dolaylı olarak ışığa bağlı.
+
+Fotosentez hızını etkileyen faktörler:
+- ışık şiddeti: arttıkça hız artar ama bir noktadan sonra sabitlenir (doyma)
+- CO2 miktarı: aynı şekilde artırır, sonra sabit
+- sıcaklık: enzim tepkimesi olduğu için optimum sıcaklıkta en yüksek, çok yüksek sıcaklıkta enzimler bozulur → hız düşer
+- su: azalırsa stomalar kapanır, CO2 girişi azalır
+- klorofil miktarı (mineral eksikliği, örn. Mg eksikliğinde klorofil azalır)
+sınırlayıcı faktör: en az bulunan faktör hızı belirler
+
+C3 – C4 – CAM bitkileri (sınavda karşılaştırma sorusu gelebilir)
+C3: çoğu bitki (buğday, pirinç), CO2 doğrudan Calvin döngüsüne giriyor. Sıcak ve kuru havada verim düşüyor.
+C4: mısır, şeker kamışı. CO2'yi önce 4 karbonlu bir bileşiğe bağlıyor, sıcak ortama daha dayanıklı.
+CAM: kaktüs, ananas. Stomalar gece açılıyor, CO2 depolanıyor, gündüz kapalı → su kaybı az. Çöl bitkileri.
+
+Fotosentez ↔ solunum: fotosentez enerji depolar (organik madde üretir), hücresel solunum bu enerjiyi açığa çıkarır. Bitkiler de solunum yapar, sadece hayvanlar değil.

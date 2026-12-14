@@ -1,0 +1,43 @@
+VERİ YAPILARI VE ALGORİTMALAR – Hafta 2: Algoritma Karmaşıklığı (Big-O)
+
+neden önemli? aynı problemi çözen iki algoritmadan hangisi daha iyi → çalışma süresini saniye ile ölçmek yanıltıcı (bilgisayara, dile göre değişir). onun yerine girdi büyüklüğü n'ye göre YAPILAN İŞLEM SAYISININ nasıl büyüdüğüne bakıyoruz.
+
+Zaman karmaşıklığı: algoritmanın işlem sayısının n'ye göre artışı
+Alan (bellek) karmaşıklığı: ekstra kullanılan belleğin n'ye göre artışı
+
+Big-O notasyonu → üst sınır, genelde EN KÖTÜ DURUM (worst case) için kullanılıyor.
+Kurallar:
+- sabitler atılır: O(2n) = O(n)
+- sadece baskın (en hızlı büyüyen) terim kalır: 3n² + 5n + 2 → O(n²)
+- iç içe döngüler çarpılır, art arda döngüler toplanır (sonra baskın olan kalır)
+
+Sık görülenler (iyiden kötüye):
+O(1) sabit → diziden indeksle eleman okumak, n ne olursa olsun aynı süre
+O(log n) logaritmik → ikili arama (binary search). her adımda arama alanı yarıya iniyor. AMA dizinin sıralı olması lazım!
+O(n) doğrusal → doğrusal arama, listeyi baştan sona gezmek
+O(n log n) → merge sort, (ortalama durumda) quick sort. karşılaştırmaya dayalı sıralamanın alt sınırı bu
+O(n²) karesel → bubble sort, selection sort, iç içe iki döngü
+O(2ⁿ) üstel → fibonacci'yi düz özyinelemeyle (recursive) hesaplamak. n biraz büyüyünce kullanılamaz
+
+n = 1000 için kabaca işlem sayısı:
+log n ≈ 10
+n = 1.000
+n log n ≈ 10.000
+n² = 1.000.000
+2ⁿ → astronomik, hesaplanamaz
+
+örnek (tahtada yaptık):
+for i in range(n):        → n kez
+    for j in range(n):    → her i için n kez
+        toplam += 1       → O(1)
+toplam: n * n = O(n²)
+
+örnek 2: ikili arama 1 milyon elemanlı sıralı dizide en fazla ~20 adımda biter (2^20 ≈ 1 milyon). doğrusal arama en kötü durumda 1 milyon adım.
+
+En iyi / ortalama / en kötü durum:
+quick sort → ortalama O(n log n) ama en kötü durumda O(n²) (pivot hep en küçük ya da en büyük eleman seçilirse)
+doğrusal aramada en iyi durum O(1) (aranan eleman ilk elemansa)
+
+Alan karmaşıklığı örneği: merge sort O(n) ek bellek kullanıyor, bubble sort O(1) (yerinde sıralama)
+
+hocanın uyarısı: Big-O küçük n için her zaman doğru seçimi göstermez, sabitler küçük girdilerde etkili olabilir. ama büyük veride belirleyici olan büyüme hızıdır.
