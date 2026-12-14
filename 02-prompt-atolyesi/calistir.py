@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import csv
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -99,11 +100,28 @@ def sade(metin: str) -> str:
     return metin.translate(_SADELESTIR)
 
 
-def kategoriyi_bul(metin: str) -> str | None:
+def ilk_kategori(metin: str) -> str | None:
     """Metinde ilk geçen kategori adını döndürür. Hiçbiri yoksa None."""
     s = sade(metin)
     bulunanlar = [(s.find(sade(k)), k) for k in KATEGORILER if sade(k) in s]
     return min(bulunanlar)[1] if bulunanlar else None
+
+
+# Modelin kararını açıkça yazdığı yerler: "Kategori: Ekonomi" ve kalın yazılmış **Ekonomi**
+_KATEGORI_ETIKETI = re.compile(r"kategori\s*:\s*\**\s*([^\s*.,)]+)", re.IGNORECASE)
+_KALIN = re.compile(r"\*\*([^*]+)\*\*")
+
+
+def kategoriyi_bul(metin: str) -> str | None:
+    """Modelin cevabındaki kararı bulur. Uzun gerekçeli cevaplarda ilk geçen kategori
+    her zaman karar değildir ("ilk akla gelen Spor olabilir, ama... **Sağlık**").
+    Sıra: 1) "Kategori: X" yazdıysa sonuncusu, 2) yoksa kalın yazılmış ilk kategori,
+    3) o da yoksa metinde ilk geçen kategori."""
+    for desen, sec in ((_KATEGORI_ETIKETI, -1), (_KALIN, 0)):
+        kararlar = [k for parca in desen.findall(metin) if (k := ilk_kategori(parca))]
+        if kararlar:
+            return kararlar[sec]
+    return ilk_kategori(metin)
 
 
 def format_uygun_mu(cevap: str) -> bool:
