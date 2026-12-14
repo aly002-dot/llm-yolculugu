@@ -1,0 +1,3 @@
+Bu haber başlığı hangi kategoriye girer: Spor, Ekonomi, Teknoloji veya Sağlık?
+
+Başlık: {baslik}
