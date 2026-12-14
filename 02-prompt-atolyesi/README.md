@@ -1,0 +1,81 @@
+# 02 · Prompt Mühendisliği Atölyesi
+
+Bu projede aynı işi dört farklı promptla yaptırıp hangisinin neden daha iyi çalıştığını **ölçerek** buluyoruz.
+
+**Görev:** Bir haber başlığını dört kategoriden birine ayırmak: Spor, Ekonomi, Teknoloji, Sağlık.
+
+## Nasıl çalıştırılır?
+
+> Kurulumu yapmadıysan önce ana klasördeki [README](../README.md#kurulum) dosyasına bak.
+
+### Adım 1 · Doğru cevapları yaz
+
+Bu işlem bir kez yapılır ve yaklaşık 2 dakika sürer. [`veri/basliklar.csv`](veri/basliklar.csv) dosyasını aç ve her satırın sonundaki virgülden sonra doğru kategoriyi yaz:
+
+```text
+2,"Merkez Bankası politika faizini 250 baz puan düşürdü",<kategori>
+```
+
+Kararsız kaldığın başlıklarda promptlardaki kuralların aynısını uygula:
+
+- Asıl konu para veya piyasa ise **Ekonomi** yaz. Haber bir spor kulübü ya da teknoloji ürünü hakkında olsa bile bu kural geçerli.
+- Haber bir cihazın ya da yazılımın yaptığı bir işi anlatıyorsa **Teknoloji** yaz. Sağlıkla ilgili olsa bile bu kural geçerli.
+- Haber beslenme, sakatlık veya vücut sağlığı hakkındaysa **Sağlık** yaz. Sporcularla ilgili olsa bile bu kural geçerli.
+
+> **Bu listeyi neden AI'a yazdırmıyoruz?** Ölçümün hakemi bu liste. Modelin cevaplarını yine modelin cevaplarıyla ölçersek sonuç anlamsız olur.
+
+### Adım 2 · Ana testi çalıştır
+
+```powershell
+python calistir.py
+```
+
+Script 40 istek gönderir (4 prompt × 10 başlık) ve yaklaşık 1 dakika sürer. Sonuçlar `sonuclar.csv` ve `detay.csv` dosyalarına kaydedilir, tablo da `bulgular.md` dosyasına otomatik yazılır.
+
+### Adım 3 · Tekrar testi (isteğe bağlı)
+
+```powershell
+python calistir.py --tekrar
+```
+
+Script her promptu temperature 0 ve 1 ile ikişer kez çalıştırır ve cevapların değişip değişmediğini sayar. Sonuç `tekrar_testi.csv` dosyasına yazılır. Toplam 160 istek gönderilir, birkaç dakika sürer.
+
+### Adım 4 · Yorumu yaz
+
+`bulgular.md` dosyasındaki "Neden böyle oldu?" taslağını sonuçlara göre doldur.
+
+## Dört prompt, her seferinde tek değişiklik
+
+| # | Dosya | Bir öncekine göre ne değişti? |
+|---|---|---|
+| 1 | [`1_kisa.txt`](promptlar/1_kisa.txt) | Başlangıç. Sadece soru ve kategori listesi var. |
+| 2 | [`2_ayrintili.txt`](promptlar/2_ayrintili.txt) | Rol, kategori tanımları ve karar kuralları eklendi. |
+| 3 | [`3_ornekli.txt`](promptlar/3_ornekli.txt) | Her kategoriden bir örnek eklendi (few-shot). |
+| 4 | [`4_formatli.txt`](promptlar/4_formatli.txt) | "Yalnızca kategori adını yaz" kuralı eklendi. |
+
+Aynı anda birden fazla şeyi değiştirseydik hangisinin işe yaradığını bilemezdik.
+
+## Puanlama
+
+- **Doğru:** Modelin cevabında ilk geçen kategori, doğru cevapla aynı.
+- **Formata uyan:** Cevap yalnızca kategori adından oluşuyor.
+
+Bu ikisini ayrı ölçüyoruz, çünkü model doğru kategoriyi bulup yanına uzun bir açıklama da yazabilir. Bir insan bu cevabı rahatça okur, ama bir program okumakta zorlanır.
+
+## Dosyalar
+
+| Dosya | İçerik |
+|---|---|
+| `calistir.py` | Testi çalıştıran script |
+| `promptlar/` | Dört prompt, düz metin olarak |
+| `veri/basliklar.csv` | 10 başlık ve doğru cevapları |
+| `sonuclar.csv` | Her promptun kaç örnekte doğru yaptığı |
+| `detay.csv` | Modelin her cevabının tamamı |
+| `tekrar_testi.csv` | Tekrar testinin sonuçları |
+| `bulgular.md` | Sonuç tablosu ve 5 cümlelik yorum |
+
+## Ne öğrendim?
+
+> **TASLAK:** Kendi cümlelerinle düzenle.
+
+Bir promptun iyi olup olmadığını, elimde doğru cevapları önceden yazılmış küçük bir test seti olunca ölçebildim. Her seferinde yalnızca tek bir şeyi değiştirmek, hangi değişikliğin sonucu etkilediğini görmemi sağladı. Kategorilerin tanımlarını ve kararsız durumlar için kuralları yazmak, özellikle iki konuya birden giren başlıklarda önemliydi. Çıktı formatını belirlemenin doğruluğu değil, cevabın bir programla okunabilmesini etkilediğini fark ettim. 10 örneğin fikir vermek için yeterli olduğunu, ama kesin bir sonuç için çok daha fazla örnek gerektiğini öğrendim.
