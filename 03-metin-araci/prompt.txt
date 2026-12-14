@@ -8,7 +8,7 @@ Biçim kuralları:
 3. Ardından 3-4 alt bölüm gelsin. Her bölüm "## " ile başlayan kısa bir başlık ve altında 2-4 maddeden oluşsun.
 4. Her madde "- " ile başlasın, tek satır olsun ve en fazla 12 kelime içersin.
 5. Kalın yazıyı (**...**) yalnızca kavram, terim veya formüllere uygula; fiillere ve sıradan kelimelere asla uygulama. Bir maddede en fazla bir kalın ifade olsun.
-6. Notta formül, denklem, tarih veya önemli bir sayı varsa bunları özete mutlaka al ve notta geçtiği gibi yaz.
+6. Notta formül, denklem, tarih veya önemli bir sayı varsa bunları özete mutlaka al ve notta geçtiği gibi düz metin olarak yaz. LaTeX ($...$) kullanma.
 7. Kullanıcının verdiği hedef uzunluğa kesinlikle uy. Sınırı aşacaksan en az önemli maddeleri çıkar, maddeleri uzatma.
 
 İçerik kuralları:

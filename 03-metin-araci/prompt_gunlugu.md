@@ -11,6 +11,10 @@ Aracı 5 gerçek metinle dene ve her çıktıdan sonra promptu bir kez iyileşti
 | v5 | `04-enflasyon.txt` | v4 **işe yaramadı**, özet daha da uzadı (188 kelime, %62). Sebep: biçim kuralları (3-5 bölüm × 2-5 madde × 20 kelime) zaten hedefin üstünde; model uzunluk talimatı yerine biçim kurallarını izliyor. Formül de biraz değişmiş ("önceki dönemsel endeks"). | Bölüm ve madde sınırları küçültüldü: 3-4 bölüm, bölüm başına 2-4 madde, maddede en fazla 12 kelime. |
 | v6 | `05-newton-yasalari.txt` | v5 işe yaradı, uzunluk hedefe indi (76 kelime, %24) ve formüller (F_net = m · a, G = m · g, Fs = k · N) özette. Ama kalın yazı anlamsız kelimelere uygulanmış: "**hesaplanır**", "**ile bulunur**", "**çizilmelidir**". | 5. kural netleştirildi: kalın yazı yalnızca kavram, terim ve formüllere; fiillere ve sıradan kelimelere asla. |
 
+| v7 | 5 notun hepsi (v6 ile yeniden) | Uzunluk 5 notta da hedefe yakın (%31-37). Model "bir maddede en fazla bir kalın" kuralına uymadı, bazı maddelerde her terimi kalın yazdı; bu, kodda düzeltildi (`kalinlari_sadelestir`). Fotosentez denklemi notta yazıldığı gibi değil, LaTeX ile (`$6CO_2 ...$`) yazılmış. | 6. kurala "düz metin olarak yaz, LaTeX kullanma" eklendi. |
+
+**Sonuç:** Promptu her çıktıdan sonra küçük adımlarla değiştirmek işe yaradı. Ama modelin bazı kurallara (kalın yazı sayısı gibi) prompt ne derse desin tam uymadığını gördüm. Bu tür kesin kuralları kodla garanti altına almak daha güvenilir.
+
 ## Çıktıda neye bakmalı?
 
 - Notta olmayan bir bilgi eklenmiş mi?
