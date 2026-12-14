@@ -52,7 +52,7 @@ load_dotenv(KOK / ".env")
 for _ad in ("GEMINI_API_KEY", "GOOGLE_API_KEY"):
     if os.environ.get(_ad) == "":
         del os.environ[_ad]  # .env'de boş bırakılmış satır hata vermesin
-MODEL = os.environ.get("LLM_MODEL") or "gemini-2.5-flash-lite"
+MODEL = os.environ.get("LLM_MODEL") or "gemini-3.5-flash-lite"
 
 # ------------------------------------------------------- Terminal renkleri
 # Üç renk: camgöbeği = başlık/bilgi, yeşil = doğru/başarılı, kırmızı = yanlış/hata

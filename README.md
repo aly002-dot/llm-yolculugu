@@ -23,7 +23,7 @@ pip install -r requirements.txt
 
 ## Model seçimi
 
-- **Model: `gemini-2.5-flash-lite`.** Ücretsiz ve hızlı bir model. İki projede de temperature deneyi var; Google'ın belgelerine göre Gemini 3.6 ve sonrası modeller temperature ayarını yok sayıyor, bu yüzden daha eski bir model seçtim.
+- **Model: `gemini-3.5-flash-lite`.** Ücretsiz ve hızlı bir model; istek başına yaklaşık 1 saniye sürüyor. İki projede de temperature deneyi var; Google'ın belgelerine göre Gemini 3.6 ve sonrası modeller temperature ayarını yok sayıyor, bu yüzden 3.5 sürümünü seçtim. (Daha eski olan `gemini-2.5-flash-lite` yeni kullanıcılara artık açık değil.)
 - **Model değiştirmek:** `.env` dosyasındaki `LLM_MODEL` satırıyla başka bir model seçebilirsin. Seçtiğin model temperature ayarını yok sayıyorsa deneylerde fark çıkmaz; bu da not edilecek bir sonuçtur.
 - **Ücretsiz sürümün sınırları:** Dakikada ve günde gönderilebilecek istek sayısı sınırlı. Sınıra takılırsan program kendiliğinden bekleyip tekrar dener, bu yüzden bazen birkaç dakika durmuş gibi görünebilir.
 - **Gizlilik:** Ücretsiz sürümde gönderilen metinleri Google kendi ürünlerini geliştirmek için kullanabiliyor. Kişisel bilgi içeren metin gönderme.
