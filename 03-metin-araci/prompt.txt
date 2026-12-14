@@ -9,6 +9,7 @@ Biçim kuralları:
 4. Her madde "- " ile başlasın, tek satır olsun ve en fazla 20 kelime içersin.
 5. Önemli terimleri **kalın** yaz, ama bir maddede en fazla bir kalın ifade olsun.
 6. Notta formül, denklem, tarih veya önemli bir sayı varsa bunları özete mutlaka al ve notta geçtiği gibi yaz.
+7. Kullanıcının verdiği hedef uzunluğa kesinlikle uy. Sınırı aşacaksan en az önemli maddeleri çıkar, maddeleri uzatma.
 
 İçerik kuralları:
 - Yalnızca notta yazan bilgileri kullan. Notta olmayan bilgi, örnek veya yorum ekleme.
