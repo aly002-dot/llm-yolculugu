@@ -34,7 +34,7 @@ python ozetle.py ornekler/01-fotosentez.txt
 
 ## Alt başlık
 
-- Tek satırlık madde, en fazla 20 kelime
+- Tek satırlık madde, en fazla 12 kelime
 - **Önemli terim** kalın yazılır
 ```
 
@@ -67,9 +67,7 @@ Deneyi [`01-fotosentez.txt`](ornekler/01-fotosentez.txt) notuyla yaptım. Çıkt
 | 0.5 | 107 | İçerik benzer, maddeler biraz farklı kelimelerle yazılmış. "CAM bitkileri geceleri çalışır" ifadesi, notta yazanı (stomaların gece açılması) tam yansıtmıyor. |
 | 1 | 86 | En kısa sürüm. Fotoliz, sınırlayıcı faktör ve C3 bitkileri düşmüş; "klorofil kırmızı ışığı soğurur" yazıyor ama notta "mavi ve kırmızı" var. |
 
-> **Dikkat:** Model temperature 0'da bile her çalıştırmada birebir aynı özeti vermedi; önceki denemelerde aynı not 0 ile 98 ve 104 kelimelik farklı özetler verdi. Yani tek bir denemeyle kesin sonuç çıkarmak zor, ama temperature yükseldikçe ayrıntı kaybı ve küçük hatalar arttı.
-
-> Üç özet birebir aynı çıkarsa model temperature ayarını yok sayıyor olabilir. Bunu da tabloya not et.
+> **Dikkat:** Model temperature 0'da bile her çalıştırmada birebir aynı özeti vermedi; önceki denemelerde aynı not temperature 0'da bir kez 98, bir kez 104 kelimelik özet verdi. Yani tek bir denemeyle kesin sonuç çıkarmak zor, ama temperature yükseldikçe ayrıntı kaybı ve küçük hatalar arttı.
 
 **Seçtiğim değer: 0**
 

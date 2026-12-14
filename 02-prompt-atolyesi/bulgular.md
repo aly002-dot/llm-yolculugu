@@ -16,7 +16,7 @@ Haber başlıklarını dört kategoriye (Spor, Ekonomi, Teknoloji, Sağlık) ay�
 | 3 | Örnekli (few-shot) | Her kategoriden bir çözülmüş örnek eklendi. |
 | 4 | Formatlı | "Yalnızca kategori adını yaz" kuralı eklendi. |
 
-- **Puanlama:** Cevapta ilk geçen kategori doğru cevapla aynıysa cevap **doğru** sayılır. Cevap yalnızca kategori adından oluşuyorsa **formata uyan** sayılır.
+- **Puanlama:** Modelin cevapta açıkça yazdığı karar (ör. "Kategori: X") doğru cevapla aynıysa cevap **doğru** sayılır. Cevap yalnızca kategori adından oluşuyorsa **formata uyan** sayılır.
 
 ## Sonuçlar
 
