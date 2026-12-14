@@ -59,11 +59,15 @@ python ozetle.py ornekler/01-fotosentez.txt
 python ozetle.py ornekler/01-fotosentez.txt --deney
 ```
 
+Deneyi [`01-fotosentez.txt`](ornekler/01-fotosentez.txt) notuyla yaptım. Çıktılar: [t0](ornekler/01-fotosentez_deney_t0.md) · [t0.5](ornekler/01-fotosentez_deney_t0.5.md) · [t1](ornekler/01-fotosentez_deney_t1.md)
+
 | Temperature | Kelime | Gözlemim |
 |---|---|---|
-| 0 | | |
-| 0.5 | | |
-| 1 | | |
+| 0 | 104 | Denklem, fotoliz, RuBisCO, C3 ve CAM özette var. Notun sırasına en sadık sürüm. |
+| 0.5 | 107 | İçerik benzer, maddeler biraz farklı kelimelerle yazılmış. "CAM bitkileri geceleri çalışır" ifadesi, notta yazanı (stomaların gece açılması) tam yansıtmıyor. |
+| 1 | 86 | En kısa sürüm. Fotoliz, sınırlayıcı faktör ve C3 bitkileri düşmüş; "klorofil kırmızı ışığı soğurur" yazıyor ama notta "mavi ve kırmızı" var. |
+
+> **Dikkat:** Model temperature 0'da bile her çalıştırmada birebir aynı özeti vermedi; önceki denemelerde aynı not 0 ile 98 ve 104 kelimelik farklı özetler verdi. Yani tek bir denemeyle kesin sonuç çıkarmak zor, ama temperature yükseldikçe ayrıntı kaybı ve küçük hatalar arttı.
 
 > Üç özet birebir aynı çıkarsa model temperature ayarını yok sayıyor olabilir. Bunu da tabloya not et.
 
