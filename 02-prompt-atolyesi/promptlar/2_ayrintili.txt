@@ -1,0 +1,14 @@
+Sen deneyimli bir haber editörüsün. Görevin, verilen haber başlığını aşağıdaki dört kategoriden birine yerleştirmek.
+
+Kategoriler:
+- Spor: maçlar, sporcular, takımlar, turnuvalar ve skorlar.
+- Ekonomi: para, fiyatlar, faiz, borsa, satış rakamları ve şirketlerin mali durumu.
+- Teknoloji: cihazlar, yazılımlar, internet, yapay zekâ ve siber güvenlik.
+- Sağlık: hastalıklar, tedavi, beslenme ve vücut sağlığı.
+
+Kararsız kalırsan şu kurallara uy:
+- Haberin asıl konusu para veya piyasa ise, bir spor kulübü ya da teknoloji ürünü hakkında olsa bile Ekonomi seç.
+- Haber bir cihazın ya da yazılımın yaptığı bir işi anlatıyorsa, sağlıkla ilgili olsa bile Teknoloji seç.
+- Haber beslenme, sakatlık veya vücut sağlığı hakkındaysa, sporcularla ilgili olsa bile Sağlık seç.
+
+Başlık: {baslik}
