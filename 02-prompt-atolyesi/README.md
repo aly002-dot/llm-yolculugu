@@ -59,10 +59,19 @@ Aynı anda birden fazla şeyi değiştirseydik hangisinin işe yaradığını bi
 
 ## Puanlama
 
-- **Doğru:** Modelin cevabında ilk geçen kategori, doğru cevapla aynı.
+- **Doğru:** Modelin cevaptaki kararı doğru cevapla aynı. Karar şu sırayla okunur:
+  1. "Kategori: X", "son karar: X" ya da "X kategorisine girer" gibi açık karar ifadelerinin sonuncusu (model fikrini değiştirirse son kararı sayılır);
+  2. böyle bir ifade yoksa kalın yazılmış ilk kategori;
+  3. o da yoksa cevapta ilk geçen kategori.
 - **Formata uyan:** Cevap yalnızca kategori adından oluşuyor.
 
-Bu ikisini ayrı ölçüyoruz, çünkü model doğru kategoriyi bulup yanına uzun bir açıklama da yazabilir. Bir insan bu cevabı rahatça okur, ama bir program okumakta zorlanır.
+Bu ikisini ayrı ölçüyoruz, çünkü model doğru kategoriyi bulup yanına uzun bir açıklama da yazabilir. Bir insan bu cevabı rahatça okur, ama bir program okumakta zorlanır. Bunu deneyerek gördük: puanlamanın ilk sürümü cevapta **ilk geçen** kategoriyi alıyordu ve uzun gerekçeli cevaplarda modelin kararı yerine tartıştığı kategoriyi okudu (ayrıntı `bulgular.md` dosyasında).
+
+Puanlama kuralını değiştirdiysen modeli yeniden çağırmadan, kayıtlı cevapları yeniden puanlayabilirsin:
+
+```powershell
+python calistir.py --yeniden-puanla
+```
 
 ## Dosyalar
 

@@ -26,8 +26,8 @@ _Model: `gemini-3.5-flash-lite` · temperature 0 · 14.12.2026_
 | Prompt | Doğru | Başarı | Formata uyan | Yanlışlar (örnek → modelin cevabı) |
 |---|---|---|---|---|
 | Kısa | 8/10 | %80 | 0/10 | #6→Sağlık, #9→Ekonomi |
-| Ayrıntılı | 8/10 | %80 | 3/10 | #7→Spor, #8→Teknoloji |
-| Örnekli (few-shot) | 9/10 | %90 | 0/10 | #6→Sağlık |
+| Ayrıntılı | 10/10 | %100 | 5/10 | - |
+| Örnekli (few-shot) | 10/10 | %100 | 0/10 | - |
 | Formatlı | 10/10 | %100 | 10/10 | - |
 <!-- ANA-TEST:BITIR -->
 

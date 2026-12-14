@@ -107,20 +107,30 @@ def ilk_kategori(metin: str) -> str | None:
     return min(bulunanlar)[1] if bulunanlar else None
 
 
-# Modelin kararını açıkça yazdığı yerler: "Kategori: Ekonomi" ve kalın yazılmış **Ekonomi**
-_KATEGORI_ETIKETI = re.compile(r"kategori\s*:\s*\**\s*([^\s*.,)]+)", re.IGNORECASE)
-_KALIN = re.compile(r"\*\*([^*]+)\*\*")
+# Modelin kararını açıkça söylediği kalıplar (sadeleştirilmiş metin üzerinde aranır):
+#   "Kategori: Ekonomi", "doğru kategori: **Ekonomi**", "son karar: **Ekonomi**"
+#   "**Ekonomi** kategorisine girer"   ("Spor kategorisiyle de ilgili" bir karar sayılmaz)
+_KATEGORI_SADE = {sade(k): k for k in KATEGORILER}
+_K = "|".join(_KATEGORI_SADE)
+_KARAR = re.compile(rf"(?:kategori|karar)\w*\s*:[*_\s]*({_K})\b|\b({_K})[*_\s]*kategorisi(?:ne|nde)\b")
+_KALIN = re.compile(rf"\*\*\s*({_K})\s*\*\*")
 
 
 def kategoriyi_bul(metin: str) -> str | None:
-    """Modelin cevabındaki kararı bulur. Uzun gerekçeli cevaplarda ilk geçen kategori
-    her zaman karar değildir ("ilk akla gelen Spor olabilir, ama... **Sağlık**").
-    Sıra: 1) "Kategori: X" yazdıysa sonuncusu, 2) yoksa kalın yazılmış ilk kategori,
-    3) o da yoksa metinde ilk geçen kategori."""
-    for desen, sec in ((_KATEGORI_ETIKETI, -1), (_KALIN, 0)):
-        kararlar = [k for parca in desen.findall(metin) if (k := ilk_kategori(parca))]
-        if kararlar:
-            return kararlar[sec]
+    """Modelin cevabındaki kararı bulur.
+
+    Uzun gerekçeli cevaplarda ilk geçen kategori her zaman karar değildir
+    ("ilk akla gelen Spor olabilir, ama ... doğru kategori: **Sağlık**").
+    Sıra: 1) açık karar kalıplarının sonuncusu (model fikrini değiştirirse son kararı sayılır),
+    2) yoksa kalın yazılmış ilk kategori, 3) o da yoksa metinde ilk geçen kategori.
+    """
+    s = sade(metin)
+    kararlar = [a or b for a, b in _KARAR.findall(s)]
+    if kararlar:
+        return _KATEGORI_SADE[kararlar[-1]]
+    kalinlar = _KALIN.findall(s)
+    if kalinlar:
+        return _KATEGORI_SADE[kalinlar[0]]
     return ilk_kategori(metin)
 
 
@@ -249,12 +259,25 @@ def bulgulari_guncelle(isaret: str, icerik: str) -> None:
 # ------------------------------------------------------------ Ana test
 
 
-def ana_test(istemci: genai.Client, ornekler: list[dict], promptlar: list[tuple[str, str]]) -> None:
+def kayitli_cevaplari_yukle() -> dict[tuple[str, str], str]:
+    """Önceki çalıştırmanın detay.csv dosyasındaki cevapları okur: {(prompt, id): cevap}"""
+    if not DETAY_DOSYASI.exists():
+        cik("detay.csv yok. Önce testi çalıştır: python calistir.py")
+    with DETAY_DOSYASI.open(encoding="utf-8-sig", newline="") as f:
+        return {(r["prompt"], r["id"]): r["model_cevabi"].replace(" / ", "\n") for r in csv.DictReader(f)}
+
+
+def ana_test(istemci: genai.Client | None, ornekler: list[dict], promptlar: list[tuple[str, str]],
+             kayitli: dict[tuple[str, str], str] | None = None) -> None:
+    """Promptları modele sorup puanlar. `kayitli` verilirse model çağrılmaz, kayıtlı cevaplar puanlanır."""
     n = len(ornekler)
     print(baslik("Prompt Mühendisliği Atölyesi · Ana test"))
-    print(soluk(f"{len(promptlar)} prompt × {n} başlık · model {MODEL} · temperature {ANA_TEST_SICAKLIGI:g}"))
-    sure = round(len(promptlar) * n * ISTEK_ARALIGI / 60) + 1
-    print(soluk(f"Ücretsiz sürümün dakika sınırı yüzünden istekler arasında {ISTEK_ARALIGI:g} sn beklenir · ~{sure} dakika\n"))
+    if kayitli is None:
+        print(soluk(f"{len(promptlar)} prompt × {n} başlık · model {MODEL} · temperature {ANA_TEST_SICAKLIGI:g}"))
+        sure = round(len(promptlar) * n * ISTEK_ARALIGI / 60) + 1
+        print(soluk(f"Ücretsiz sürümün dakika sınırı yüzünden istekler arasında {ISTEK_ARALIGI:g} sn beklenir · ~{sure} dakika\n"))
+    else:
+        print(soluk("detay.csv'deki kayıtlı cevaplar yeniden puanlanıyor (model çağrılmaz)\n"))
 
     detay, ozet, tablo = [], [], []
     for ad, sablon in promptlar:
@@ -262,7 +285,12 @@ def ana_test(istemci: genai.Client, ornekler: list[dict], promptlar: list[tuple[
         dogru = format_uyan = 0
         yanlislar = []
         for o in ornekler:
-            cevap = modele_sor(istemci, sablon.replace("{baslik}", o["baslik"]), ANA_TEST_SICAKLIGI)
+            if kayitli is None:
+                cevap = modele_sor(istemci, sablon.replace("{baslik}", o["baslik"]), ANA_TEST_SICAKLIGI)
+            elif (ad, o["id"]) in kayitli:
+                cevap = kayitli[(ad, o["id"])]
+            else:
+                cik(f'detay.csv içinde "{ad}" promptunun #{o["id"]} cevabı yok. Testi yeniden çalıştır.')
             tahmin = kategoriyi_bul(cevap) or "-"
             dogru_mu = tahmin == o["dogru_kategori"]
             uygun = format_uygun_mu(cevap)
@@ -367,12 +395,18 @@ def tekrar_testi(istemci: genai.Client, ornekler: list[dict], promptlar: list[tu
 def main() -> None:
     ayristirici = argparse.ArgumentParser(
         description="Aynı haber başlıklarını 4 farklı promptla sınıflandırıp sonuçları karşılaştırır.")
-    ayristirici.add_argument("--tekrar", action="store_true",
-                             help="promptları iki kez çalıştırıp cevapların değişip değişmediğini ölçer")
+    secenek = ayristirici.add_mutually_exclusive_group()
+    secenek.add_argument("--tekrar", action="store_true",
+                         help="promptları iki kez çalıştırıp cevapların değişip değişmediğini ölçer")
+    secenek.add_argument("--yeniden-puanla", action="store_true",
+                         help="modeli çağırmadan detay.csv'deki kayıtlı cevapları yeniden puanlar")
     args = ayristirici.parse_args()
 
     ornekler = ornekleri_yukle(etiket_gerekli=not args.tekrar)
     promptlar = promptlari_yukle()
+    if args.yeniden_puanla:
+        ana_test(None, ornekler, promptlar, kayitli=kayitli_cevaplari_yukle())
+        return
     istemci = istemci_olustur()
 
     try:

@@ -1,5 +1,5 @@
 ﻿prompt,dogru_sayisi,ornek_sayisi,basari_yuzdesi,formata_uyan,model,temperature
 Kısa,8,10,80,0,gemini-3.5-flash-lite,0.0
-Ayrıntılı,8,10,80,3,gemini-3.5-flash-lite,0.0
-Örnekli (few-shot),9,10,90,0,gemini-3.5-flash-lite,0.0
+Ayrıntılı,10,10,100,5,gemini-3.5-flash-lite,0.0
+Örnekli (few-shot),10,10,100,0,gemini-3.5-flash-lite,0.0
 Formatlı,10,10,100,10,gemini-3.5-flash-lite,0.0
