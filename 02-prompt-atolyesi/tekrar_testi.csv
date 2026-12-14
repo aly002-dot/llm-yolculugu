@@ -1,0 +1,5 @@
+﻿temperature,prompt,metni_degisen,kategorisi_degisen,ornek_sayisi,model
+0.0,Kısa,5,0,10,gemini-3.5-flash-lite
+0.0,Formatlı,0,0,10,gemini-3.5-flash-lite
+1.0,Kısa,5,0,10,gemini-3.5-flash-lite
+1.0,Formatlı,0,0,10,gemini-3.5-flash-lite

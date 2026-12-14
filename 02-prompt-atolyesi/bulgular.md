@@ -27,7 +27,14 @@ _Henüz çalıştırılmadı: `python calistir.py`_
 ### Tekrar testi (aynı prompt iki kez)
 
 <!-- TEKRAR-TESTI:BASLA -->
-_Henüz çalıştırılmadı: `python calistir.py --tekrar`_
+_Model: `gemini-3.5-flash-lite` · 14.12.2026_
+
+| Temperature | Prompt | Cevap metni değişen | Kategorisi değişen |
+|---|---|---|---|
+| 0 | Kısa | 5/10 | 0/10 |
+| 0 | Formatlı | 0/10 | 0/10 |
+| 1 | Kısa | 5/10 | 0/10 |
+| 1 | Formatlı | 0/10 | 0/10 |
 <!-- TEKRAR-TESTI:BITIR -->
 
 ## Neden böyle oldu?
