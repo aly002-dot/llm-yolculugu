@@ -87,6 +87,4 @@ python calistir.py --yeniden-puanla
 
 ## Ne öğrendim?
 
-> **TASLAK:** Kendi cümlelerinle düzenle.
-
-Bir promptun iyi olup olmadığını, elimde doğru cevapları önceden yazılmış küçük bir test seti olunca ölçebildim. Her seferinde yalnızca tek bir şeyi değiştirmek, hangi değişikliğin sonucu etkilediğini görmemi sağladı. Kategorilerin tanımlarını ve kararsız durumlar için kuralları yazmak, özellikle iki konuya birden giren başlıklarda önemliydi. Çıktı formatını belirlemenin doğruluğu değil, cevabın bir programla okunabilmesini etkilediğini fark ettim. 10 örneğin fikir vermek için yeterli olduğunu, ama kesin bir sonuç için çok daha fazla örnek gerektiğini öğrendim.
+Bir promptun iyi olup olmadığını, doğru cevapları önceden yazılmış küçük bir test setiyle ölçebildiğimi gördüm. Her seferinde tek bir şeyi değiştirmek, kategori kurallarının iki hatayı düzelttiğini net olarak görmemi sağladı. Few-shot örneklerinin her zaman işe yaramadığını, modelin örneklerdeki kalıbı beklemediğim şekilde kopyalayabildiğini öğrendim. Serbest metin cevapları programla puanlamanın zor olduğunu yaşayarak gördüm; bu yüzden çıktı formatını belirlemek doğruluk kadar önemli. 10 örnek fikir vermeye yetiyor, ama birden fazla prompt tam puan alınca aralarındaki farkı ölçmek için daha fazla ve daha zor örnek gerekiyor.

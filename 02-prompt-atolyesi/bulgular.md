@@ -44,12 +44,14 @@ _Model: `gemini-3.5-flash-lite` · 14.12.2026_
 | 1 | Formatlı | 0/10 | 0/10 |
 <!-- TEKRAR-TESTI:BITIR -->
 
+### Puanlama hakkında not
+
+Puanlamanın ilk sürümü cevapta **ilk geçen** kategoriyi modelin kararı sayıyordu. Uzun gerekçeli cevaplarda bu yanlış sonuç verdi. Örneğin model "ilk akla gelen kategori *Spor* olabilir, ama kurallara göre... doğru kategori: **Sağlık**" yazmış, program ise Spor okumuştu. İlk çalıştırmada bu yüzden 3 doğru cevap yanlış sayıldı. Puanlamayı modelin açıkça yazdığı karara bakacak şekilde düzelttim (ayrıntı README'de). Testi iki kez çalıştırdım; düzeltilmiş puanlamayla iki çalıştırma da aynı sonucu verdi. İlk sonuçlar commit geçmişinde duruyor.
+
 ## Neden böyle oldu?
 
-> **TASLAK:** Sonuçlar çıkınca boşlukları doldur ve cümleleri kendi ifadenle düzelt. Sonuç beklediğimden farklı çıkarsa cümleyi de ona göre değiştir.
-
-1. En düşük doğruluk ____ promptunda (__/10) çıktı. Kategori tanımı olmadığı için model, özellikle iki konuya birden giren başlıklarda (örneğin #__) kendi yorumuna göre karar verdi.
-2. Ayrıntılı prompta kararsız durumlar için yazdığım kurallar ____ (işe yaradı / yeterince işe yaramadı), doğru sayısı __'dan __'a çıktı.
-3. Few-shot örnekleri kuralları somut başlıklarla gösterdiği için model ____ (özellikle #__ ve #__ başlıklarında daha tutarlı karar verdi / belirgin bir fark yaratmadı).
-4. Format kuralı doğru sayısını ____, ama formata uyan cevap sayısını __'dan __'a çıkardı. Bu, çıktıyı bir programla okumak için çok önemli.
-5. Tekrar testinde temperature 0'da __ cevap, temperature 1'de ise __ cevap değişti. Bu yüzden ölçümü temperature 0 ile yapmak doğru bir seçimdi.
+1. Kısa prompt, 10 başlıktan yalnızca iki konuya birden giren ikisinde yanıldı: akıllı saat haberine (#6) Sağlık, bankaya yapılan siber saldırı haberine (#9) Ekonomi dedi, çünkü kural olmayınca kendi yorumuyla karar verdi.
+2. Ayrıntılı prompta eklediğim kategori tanımları ve "kararsız kalırsan" kuralları bu iki hatayı da düzeltti ve doğru sayısını 8'den 10'a çıkardı.
+3. Ayrıntılı prompt zaten 10/10 yaptığı için few-shot örnekleri doğruluğu artıramadı; üstelik model örneklerdeki "Kategori: X" kalıbını alıp yanına uzun gerekçeler yazdı ve formata uyan cevap sayısı 5'ten 0'a düştü.
+4. "Yalnızca kategori adını yaz" kuralı doğruluğu korurken formata uyan cevapları 10/10'a çıkardı; uzun cevapları programla puanlarken yaşadığım sorun, çıktı formatını belirlemenin ne kadar önemli olduğunu bizzat gösterdi.
+5. Tekrar testinde temperature 0 ile 1 arasında hiç fark çıkmadı (Kısa promptta iki durumda da 5/10 cevabın cümlesi değişti ama kategorisi değişmedi, Formatlı promptta hiçbir cevap değişmedi); bu, modelin temperature ayarını büyük ihtimalle yok saydığını ve 10 örneğin, üç prompt 10/10 yaptığında aralarındaki farkı ölçmeye yetmediğini gösteriyor.

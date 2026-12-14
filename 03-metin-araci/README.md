@@ -73,21 +73,58 @@ Deneyi [`01-fotosentez.txt`](ornekler/01-fotosentez.txt) notuyla yaptım. Çıkt
 
 **Seçtiğim değer: 0**
 
-> **TASLAK:** Kendi cümlelerinle yaz.
->
-> Özetin görevi notu sadık biçimde kısaltmak, yani burada yaratıcılık değil doğruluk istiyorum. Temperature 0'da model her adımda en olası kelimeyi seçtiği için aynı not hep aynı özeti verir ve notta olmayan bir şeyi uydurma ihtimali azalır. Temperature 1'de ifadeler çeşitlenir. Bu, hikâye ya da slogan gibi yaratıcı yazılar için iyidir, ama özet için gereksiz bir risktir.
+Özetin görevi notu sadık biçimde kısaltmak, yani burada yaratıcılık değil doğruluk istiyorum. Temperature 0'da model en olası kelimeleri seçtiği için notta olmayan bir şeyi uydurma ihtimali azalır. Denememde de en eksiksiz ve en doğru özet temperature 0'da çıktı. Temperature 1'de ise bilgiler düştü ve "mavi ve kırmızı ışık" yerine sadece "kırmızı ışık" yazmak gibi küçük hatalar oldu. Yüksek temperature hikâye ya da slogan gibi yaratıcı yazılar için iyidir, ama özet için gereksiz bir risktir.
 
 ## Örnek çıktılar
 
-<!-- Çalıştırdıktan sonra iki özetin içeriğini aşağıya yapıştır. -->
-
 ### 1) Fotosentez · [girdi](ornekler/01-fotosentez.txt) → [çıktı](ornekler/01-fotosentez_ozet.md)
 
-_Çalıştırınca `ornekler/01-fotosentez_ozet.md` içeriği buraya gelecek._
+> #### Fotosentez ve Evreleri
+>
+> **Anahtar kavramlar:** kloroplast, tilakoit, Calvin döngüsü, RuBisCO, fotofosforilasyon
+>
+> ##### Genel Özellikler ve Yer
+>
+> - **Fotosentez**, ışık enerjisini kimyasal bağ enerjisine dönüştürür.
+> - Açığa çıkan oksijen **sudan** gelir, karbondioksitten gelmez.
+> - Olay **kloroplast** organelinde, özellikle tilakoit zar ve stroma kısımlarında gerçekleşir.
+>
+> ##### Tepkime Evreleri
+>
+> - **Işığa bağımlı** tepkimeler tilakoit zarında gerçekleşir ve fotofosforilasyon ile ATP üretilir.
+> - **Işıktan bağımsız** tepkimeler stromada gerçekleşir ve Calvin döngüsü olarak adlandırılır.
+> - **RuBisCO** enzimi karbon fiksasyonunu gerçekleştirir ve RuBP ile CO2 birleşir.
+>
+> ##### Etki Eden Faktörler ve Bitki Tipleri
+>
+> - Sıcaklık, **enzim** yapısını bozarak fotosentez hızını doğrudan etkiler.
+> - **C3**, C4 ve CAM bitkileri farklı ortamlara ve kuraklık şartlarına uyum sağlar.
 
 ### 2) Newton'un hareket yasaları · [girdi](ornekler/05-newton-yasalari.txt) → [çıktı](ornekler/05-newton-yasalari_ozet.md)
 
-_Çalıştırınca `ornekler/05-newton-yasalari_ozet.md` içeriği buraya gelecek._
+> #### Newton'un Hareket Yasaları
+>
+> **Anahtar kavramlar:** kuvvet, eylemsizlik, etki-tepki, sürtünme, ivme
+>
+> ##### Temel Kavramlar ve Yasa
+>
+> - **Kuvvet** cisimlerin hareket durumunu değiştiren vektörel etkidir.
+> - Net kuvvet sıfırsa cisim **sabit hızla** hareket eder.
+> - **Eylemsizlik** cismin hareket durumunu koruma eğilimidir.
+> - Net kuvvet sıfır demek cismin durduğu anlamına gelmez.
+>
+> ##### Hareket Denklemleri
+>
+> - İkinci yasa formülü **F_net = m · a** şeklindedir.
+> - Ağırlık formülü **G = m · g** olarak hesaplanır.
+> - **Kütle** değişmezken ağırlık bulunduğu yere göre değişir.
+> - Sürtünme kuvveti formülü **Fs = k · N** kadardır.
+>
+> ##### Etki ve Sürtünme
+>
+> - **Etki-tepki** kuvvetleri farklı cisimlere etki eder.
+> - Sürtünme kuvveti yüzeyin cinsine ve **tepki kuvvetine** bağlıdır.
+> - Sürtünme kuvveti yüzey alanına bağlı değildir.
 
 ## Dosyalar
 
@@ -100,6 +137,4 @@ _Çalıştırınca `ornekler/05-newton-yasalari_ozet.md` içeriği buraya gelece
 
 ## Ne öğrendim?
 
-> **TASLAK:** Kendi cümlelerinle düzenle.
-
-Bir aracı tasarlamadan önce "kim kullanacak, ne girecek, ne çıkacak?" sorusunu tek cümleyle cevaplamanın işi çok netleştirdiğini gördüm. argparse ile komut satırından dosya adı alıp dosyayı UTF-8 olarak okumayı ve sonucu yeni bir dosyaya yazmayı öğrendim. Temperature değerinin özette tutarlılığı, yaratıcı yazıda ise çeşitliliği etkilediğini kendi denememle gördüm. Boş dosya ya da çok uzun metin gibi kenar durumlarını önceden düşünmenin küçük bir scripti gerçek bir araca dönüştürdüğünü fark ettim. Promptu her çıktıdan sonra küçük adımlarla iyileştirmenin, tek seferde mükemmel prompt yazmaya çalışmaktan daha iyi sonuç verdiğini öğrendim.
+Aracı tasarlamadan önce "kim kullanacak, ne girecek, ne çıkacak?" sorusunu tek cümleyle cevaplamak işi çok netleştirdi. argparse ile komut satırından dosya adı almayı, dosyayı UTF-8 ile okuyup sonucu yeni bir dosyaya yazmayı öğrendim. Promptu beş notla adım adım iyileştirdim; en öğretici kısım, uzunluk kuralının işe yaramadığını ve asıl sorunun biçim kurallarında olduğunu görmekti. Model bazı kurallara (kalın yazı sayısı gibi) prompt ne derse desin tam uymadı, bu yüzden bu tür kesin kuralları kodla garanti etmenin daha güvenilir olduğunu öğrendim. Temperature arttıkça özetlerde ayrıntı kaybı ve küçük hatalar arttı, ama model temperature 0'da bile her seferinde birebir aynı özeti vermedi.
