@@ -30,7 +30,7 @@ Kararsız kaldığın başlıklarda promptlardaki kuralların aynısını uygula
 python calistir.py
 ```
 
-Script 40 istek gönderir (4 prompt × 10 başlık). Ücretsiz sürümün dakika sınırı yüzünden birkaç dakika sürebilir; sınıra takılınca program kendiliğinden bekler. Sonuçlar `sonuclar.csv` ve `detay.csv` dosyalarına kaydedilir, tablo da `bulgular.md` dosyasına otomatik yazılır.
+Script 40 istek gönderir (4 prompt × 10 başlık). Ücretsiz sürüm dakikada en fazla 15 istek kabul ettiği için program istekler arasında 4,5 saniye bekler; test yaklaşık 4 dakika sürer. Sonuçlar `sonuclar.csv` ve `detay.csv` dosyalarına kaydedilir, tablo da `bulgular.md` dosyasına otomatik yazılır.
 
 ### Adım 3 · Tekrar testi (isteğe bağlı)
 
@@ -38,7 +38,7 @@ Script 40 istek gönderir (4 prompt × 10 başlık). Ücretsiz sürümün dakika
 python calistir.py --tekrar
 ```
 
-Script iki promptu (serbest cevaplı **Kısa** ve tek kelimelik **Formatlı**) temperature 0 ve 1 ile ikişer kez çalıştırır ve cevapların değişip değişmediğini sayar. Sonuç `tekrar_testi.csv` dosyasına yazılır. Toplam 80 istek gönderilir, birkaç dakika sürer.
+Script iki promptu (serbest cevaplı **Kısa** ve tek kelimelik **Formatlı**) temperature 0 ve 1 ile ikişer kez çalıştırır ve cevapların değişip değişmediğini sayar. Sonuç `tekrar_testi.csv` dosyasına yazılır. Toplam 80 istek gönderilir, yaklaşık 7 dakika sürer.
 
 > Temperature 1'de de hiçbir cevap değişmiyorsa model bu ayarı yok sayıyor olabilir. Bunu da bulgulara not et.
 

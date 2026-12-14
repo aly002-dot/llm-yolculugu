@@ -48,6 +48,8 @@ for _ad in ("GEMINI_API_KEY", "GOOGLE_API_KEY"):
     if os.environ.get(_ad) == "":
         del os.environ[_ad]  # .env'de boş bırakılmış satır hata vermesin
 MODEL = os.environ.get("LLM_MODEL") or "gemini-3.5-flash-lite"
+# Ücretsiz sürüm dakikada en fazla 15 istek kabul ediyor; istekler arasında bu kadar saniye beklenir.
+ISTEK_ARALIGI = float(os.environ.get("ISTEK_ARALIGI_SN") or 4.5)
 
 # ------------------------------------------------------- Terminal renkleri
 # Üç renk: camgöbeği = başlık/uyarı, yeşil = başarılı, kırmızı = hata
@@ -210,16 +212,29 @@ def duzenle(ozet: str) -> str:
 
 
 def istemci_olustur() -> genai.Client:
-    """Gemini istemcisi. Ücretsiz sürümün dakika sınırına takılırsa bekleyip tekrar dener."""
+    """Gemini istemcisi. Sınıra takılırsa uzun aralıklarla birkaç kez tekrar dener."""
     try:
         return genai.Client(http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
-            attempts=6, initial_delay=5, max_delay=60, http_status_codes=[429, 500, 502, 503, 504])))
+            attempts=4, initial_delay=20, max_delay=60, http_status_codes=[429, 500, 502, 503, 504])))
     except ValueError:
         raise AracHatasi("Gemini API anahtarı bulunamadı. .env dosyasına GEMINI_API_KEY satırını ekle "
                          "(ana klasördeki README.md > Kurulum).")
 
 
+_son_istek = 0.0
+
+
+def sira_bekle() -> None:
+    """Dakikalık sınırı aşmamak için iki istek arasında en az ISTEK_ARALIGI saniye bırakır."""
+    global _son_istek
+    bekle = _son_istek + ISTEK_ARALIGI - time.monotonic()
+    if bekle > 0:
+        time.sleep(bekle)
+    _son_istek = time.monotonic()
+
+
 def modele_sor(istemci: genai.Client, sistem: str, kullanici: str, sicaklik: float) -> str:
+    sira_bekle()
     yanit = istemci.models.generate_content(
         model=MODEL,
         contents=kullanici,
