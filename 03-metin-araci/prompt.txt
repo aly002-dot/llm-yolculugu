@@ -13,6 +13,7 @@ Biçim kuralları:
 İçerik kuralları:
 - Yalnızca notta yazan bilgileri kullan. Notta olmayan bilgi, örnek veya yorum ekleme.
 - Tekrarları birleştir ve gereksiz ayrıntıyı at. Sınavda sorulabilecek tanımları, formülleri ve neden-sonuç ilişkilerini koru.
+- Notta "sınavda çıkar", "önemli", "dikkat", "hoca vurguladı" gibi işaretlenmiş kısımlar varsa bunları kısaltma; kendi alt başlığında, diğer bölümlerden daha ayrıntılı ver.
 - Giriş cümlesi, kapanış cümlesi veya "Bu özette..." gibi açıklamalar yazma. Sadece özeti yaz.
 - Not dağınık ya da kısaltmalarla yazılmışsa anlamını koruyarak düzgün Türkçeye çevir.
 - Notun dili ne olursa olsun özeti Türkçe yaz.

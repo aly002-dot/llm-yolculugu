@@ -6,7 +6,7 @@ Aracı 5 gerçek metinle dene ve her çıktıdan sonra promptu bir kez iyileşti
 |---|---|---|---|
 | v1 | - | - | İlk sürüm: rol, biçim kuralları (başlık, anahtar kavramlar, 3-5 bölüm, tek satırlık maddeler) ve içerik kuralları (bilgi uydurmama, giriş/kapanış cümlesi yazmama) |
 | v2 | `01-fotosentez.txt` | Düzen ve uzunluk iyi (%32), ama fotosentezin genel denklemi özete hiç girmemiş. Ayrıca "Ststromada" diye bir yazım hatası var. | 6. kural "formülleri koru" yerine "notta formül, denklem, tarih veya önemli sayı varsa özete **mutlaka al**" oldu. |
-| v3 | `02-sanayi-devrimi.txt` | | |
+| v3 | `02-sanayi-devrimi.txt` | v2 işe yaradı, tarihler (1733, 1769, 1814, 1838) artık özette. Ama notta "sınavda kesin çıkar" diye işaretlenmiş Osmanlı'ya etkisi tek maddeye inmiş. Bir maddede "sermaye" iki kez geçiyor. | Yeni kural: notta "sınavda çıkar", "önemli", "dikkat" gibi işaretlenmiş kısımlar kısaltılmasın, kendi alt başlığında daha ayrıntılı verilsin. |
 | v4 | `03-algoritma-karmasikligi.txt` | | |
 | v5 | `04-enflasyon.txt` | | |
 | v6 | `05-newton-yasalari.txt` | | |
