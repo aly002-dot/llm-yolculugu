@@ -21,7 +21,14 @@ Haber başlıklarını dört kategoriye (Spor, Ekonomi, Teknoloji, Sağlık) ay�
 ## Sonuçlar
 
 <!-- ANA-TEST:BASLA -->
-_Henüz çalıştırılmadı: `python calistir.py`_
+_Model: `gemini-3.5-flash-lite` · temperature 0 · 14.12.2026_
+
+| Prompt | Doğru | Başarı | Formata uyan | Yanlışlar (örnek → modelin cevabı) |
+|---|---|---|---|---|
+| Kısa | 8/10 | %80 | 0/10 | #6→Sağlık, #9→Ekonomi |
+| Ayrıntılı | 8/10 | %80 | 3/10 | #7→Spor, #8→Teknoloji |
+| Örnekli (few-shot) | 9/10 | %90 | 0/10 | #6→Sağlık |
+| Formatlı | 10/10 | %100 | 10/10 | - |
 <!-- ANA-TEST:BITIR -->
 
 ### Tekrar testi (aynı prompt iki kez)

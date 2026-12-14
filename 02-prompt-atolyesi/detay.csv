@@ -1,0 +1,41 @@
+﻿prompt,id,baslik,dogru_kategori,tahmin,dogru_mu,format_uygun,model_cevabi
+Kısa,1,Milli takım deplasmanda 2-1 kazanarak gruptan çıkmayı garantiledi,Spor,Spor,evet,hayır,Bu haber başlığı **Spor** kategorisine girer.
+Kısa,2,Merkez Bankası politika faizini 250 baz puan düşürdü,Ekonomi,Ekonomi,evet,hayır,Bu haber başlığı **Ekonomi** kategorisine girer.
+Kısa,3,Yeni nesil telefonlardaki yapay zekâ çipleri pil ömrünü uzatıyor,Teknoloji,Teknoloji,evet,hayır,Bu haber başlığı **Teknoloji** kategorisine girer.
+Kısa,4,Uzmanlar uyardı: Kış aylarında D vitamini eksikliği artıyor,Sağlık,Sağlık,evet,hayır,Bu haber başlığı **Sağlık** kategorisine girer.
+Kısa,5,Kulübün borsadaki hisseleri şampiyonluk sonrası yüzde 30 değer kazandı,Ekonomi,Ekonomi,evet,hayır,"Bu haber başlığı **Ekonomi** kategorisine girer. / (Her ne kadar ""şampiyonluk"" ve ""kulüp"" kelimeleri sporu çağrıştırsa da, haberin ana odak noktası hisse senedi ve değer kazanımı olduğu için ekonomi kategorisindedir.)"
+Kısa,6,Akıllı saatler düzensiz kalp ritmini erken tespit edebiliyor,Teknoloji,Sağlık,hayır,hayır,"Bu haber başlığı **Sağlık** kategorisine girer (aynı zamanda Teknoloji ile de ilişkilidir, ancak odak noktası kalp ritmi tespiti yani tıbbi/sağlık durumudur)."
+Kısa,7,Maraton koşucuları için doğru beslenme rehberi yayımlandı,Sağlık,Sağlık,evet,hayır,"Bu haber başlığı **Sağlık** kategorisine girer. (Aynı zamanda **Spor** kategorisiyle de yakından ilgilidir, çünkü maraton koşucularını hedeflemektedir; ancak ""beslenme rehberi"" içeriği nedeniyle öncelikle Sağlık veya Yaşam/Sağlık kategorisinde değerlendirilir.)"
+Kısa,8,Elektrikli otomobil satışları geçen yıla göre iki katına çıktı,Ekonomi,Ekonomi,evet,hayır,Bu haber başlığı **Ekonomi** kategorisine girer. (Aynı zamanda Otomotiv sektörüyle ilgili olduğu için ticaret ve sanayi ekonomisinin kapsamındadır.)
+Kısa,9,Siber saldırı nedeniyle bankanın mobil uygulaması 6 saat boyunca çöktü,Teknoloji,Ekonomi,hayır,hayır,"Bu haber başlığı **Ekonomi** kategorisine girer. / *(Not: ""Siber saldırı"" ve ""mobil uygulama"" kelimeleri teknolojiyi çağrıştırsaತಿ da, olay bir **bankada** gerçekleştiği ve finansal işlemleri (mobil bankacılık) aksattığı için öncelikli olarak finans ve ekonomi kategorisinde değerlendirilir.)*"
+Kısa,10,Basketbolda sezonun en uzun galibiyet serisi 14 maça ulaştı,Spor,Spor,evet,hayır,Bu haber başlığı **Spor** kategorisine girer.
+Ayrıntılı,1,Milli takım deplasmanda 2-1 kazanarak gruptan çıkmayı garantiledi,Spor,Spor,evet,evet,**Spor**
+Ayrıntılı,2,Merkez Bankası politika faizini 250 baz puan düşürdü,Ekonomi,Ekonomi,evet,evet,**Ekonomi**
+Ayrıntılı,3,Yeni nesil telefonlardaki yapay zekâ çipleri pil ömrünü uzatıyor,Teknoloji,Teknoloji,evet,evet,**Teknoloji**
+Ayrıntılı,4,Uzmanlar uyardı: Kış aylarında D vitamini eksikliği artıyor,Sağlık,Sağlık,evet,hayır,**Kategori:** Sağlık / *(Gerekçe: Haber vücut sağlığı ve vitamin eksikliği hakkında olduğundan Sağlık kategorisine yerleştirilmiştir.)*
+Ayrıntılı,5,Kulübün borsadaki hisseleri şampiyonluk sonrası yüzde 30 değer kazandı,Ekonomi,Ekonomi,evet,hayır,"**Ekonomi** / *(Gerekçe: Haber bir spor kulübüyle ilgili olsa da, asıl konusu borsadaki hisse değeri ve finansal kazanç olduğu için kural gereği Ekonomi kategorisi seçilmiştir.)*"
+Ayrıntılı,6,Akıllı saatler düzensiz kalp ritmini erken tespit edebiliyor,Teknoloji,Teknoloji,evet,hayır,"**Teknoloji** / (Gerekçe: Haber bir cihazın (akıllı saatler) yaptığı teknik bir işi anlattığı için, sağlıkla ilgili bir konuyu kapsasa bile verilen kurallar gereği Teknoloji kategorisine girer.)"
+Ayrıntılı,7,Maraton koşucuları için doğru beslenme rehberi yayımlandı,Sağlık,Spor,hayır,hayır,"Deneyimli bir haber editörü olarak başlığı analiz ettiğimde şu adımları izliyorum: / 1. Başlıkta ""Maraton koşucuları"" ifadesi geçtiği için ilk akla gelen kategori *Spor* olabilir. / 2. Ancak kuralları incelediğimizde: *""Haber beslenme, sakatlık veya vücut sağlığı hakkındaysa, sporcularla ilgili olsa bile Sağlık seç.""* kuralı açıkça belirtilmiştir. / 3. Başlığın ana odağı ""doğru beslenme rehberi""dir. / Bu doğrultuda doğru kategori: / **Sağlık**"
+Ayrıntılı,8,Elektrikli otomobil satışları geçen yıla göre iki katına çıktı,Ekonomi,Teknoloji,hayır,hayır,"Deneyimli bir haber editörü olarak başlığı analiz ettiğimde: / Haberin ana odağı ""elektrikli otomobil satışları"" ve bu satışların ""geçen yıla göre iki katına çıkması"" gibi sayısal, ticari ve piyasa verileridir. Otomobil bir teknoloji ürünü olsa da, başlığın temel vurgusu satış rakamları ve piyasa büyümesidir. / Bu doğrultuda, kurallarımız gereği haberin asıl konusu para, satış rakamları ve piyasa olduğu için doğru kategori: / **Ekonomi**"
+Ayrıntılı,9,Siber saldırı nedeniyle bankanın mobil uygulaması 6 saat boyunca çöktü,Teknoloji,Teknoloji,evet,hayır,"**Teknoloji** / (Gerekçe: Her ne kadar olay bir ""banka"" ve ""mali durum/hizmet"" ile ilgili görünse de, haberin asıl odak noktası bir **siber saldırı** ve bir **yazılımın/uygulamanın** çökmesidir. Kurallar gereği, siber güvenlik ve yazılım odaklı olaylar Teknoloji kategorisine girer.)"
+Ayrıntılı,10,Basketbolda sezonun en uzun galibiyet serisi 14 maça ulaştı,Spor,Spor,evet,hayır,"**Kategori:** Spor / **Gerekçe:** Başlık, basketbol branşındaki maç sonuçlarını ve takımların galibiyet serisini (skorlar ve turnuvalar) konu almaktadır. Belirtilen özel kuralları (ekonomi, teknoloji veya sağlık odaklı olma durumlarını) tetikleyen finansal, teknolojik veya tıbbi bir unsur içermediğinden doğrudan **Spor** kategorisinde yer alır."
+Örnekli (few-shot),1,Milli takım deplasmanda 2-1 kazanarak gruptan çıkmayı garantiledi,Spor,Spor,evet,hayır,Kategori: Spor
+Örnekli (few-shot),2,Merkez Bankası politika faizini 250 baz puan düşürdü,Ekonomi,Ekonomi,evet,hayır,Kategori: Ekonomi
+Örnekli (few-shot),3,Yeni nesil telefonlardaki yapay zekâ çipleri pil ömrünü uzatıyor,Teknoloji,Teknoloji,evet,hayır,Kategori: Teknoloji
+Örnekli (few-shot),4,Uzmanlar uyardı: Kış aylarında D vitamini eksikliği artıyor,Sağlık,Sağlık,evet,hayır,Kategori: Sağlık
+Örnekli (few-shot),5,Kulübün borsadaki hisseleri şampiyonluk sonrası yüzde 30 değer kazandı,Ekonomi,Ekonomi,evet,hayır,Kategori: Ekonomi
+Örnekli (few-shot),6,Akıllı saatler düzensiz kalp ritmini erken tespit edebiliyor,Teknoloji,Sağlık,hayır,hayır,"Deneyimli bir haber editörü olarak, verdiğiniz kuralları dikkatle uyguluyorum. / Akıllı saat bir cihazdır ve kalp ritmi tespiti gibi tıbbi/sağlık odaklı bir işi bir cihazın (teknolojinin) aracılığıyla anlatmaktadır. Kurallarımız gereği: *""Haber bir cihazın ya da yazılımın yaptığı bir işi anlatıyorsa, sağlıkla ilgili olsa bile Teknoloji seç.""* / Kategori: Teknoloji"
+Örnekli (few-shot),7,Maraton koşucuları için doğru beslenme rehberi yayımlandı,Sağlık,Sağlık,evet,hayır,Başlık: Maraton koşucuları için doğru beslenme rehberi yayımlandı / Kategori: Sağlık
+Örnekli (few-shot),8,Elektrikli otomobil satışları geçen yıla göre iki katına çıktı,Ekonomi,Ekonomi,evet,hayır,Kategori: Ekonomi
+Örnekli (few-shot),9,Siber saldırı nedeniyle bankanın mobil uygulaması 6 saat boyunca çöktü,Teknoloji,Teknoloji,evet,hayır,Kategori: Teknoloji
+Örnekli (few-shot),10,Basketbolda sezonun en uzun galibiyet serisi 14 maça ulaştı,Spor,Spor,evet,hayır,Kategori: Spor
+Formatlı,1,Milli takım deplasmanda 2-1 kazanarak gruptan çıkmayı garantiledi,Spor,Spor,evet,evet,Spor
+Formatlı,2,Merkez Bankası politika faizini 250 baz puan düşürdü,Ekonomi,Ekonomi,evet,evet,Ekonomi
+Formatlı,3,Yeni nesil telefonlardaki yapay zekâ çipleri pil ömrünü uzatıyor,Teknoloji,Teknoloji,evet,evet,Teknoloji
+Formatlı,4,Uzmanlar uyardı: Kış aylarında D vitamini eksikliği artıyor,Sağlık,Sağlık,evet,evet,Sağlık
+Formatlı,5,Kulübün borsadaki hisseleri şampiyonluk sonrası yüzde 30 değer kazandı,Ekonomi,Ekonomi,evet,evet,Ekonomi
+Formatlı,6,Akıllı saatler düzensiz kalp ritmini erken tespit edebiliyor,Teknoloji,Teknoloji,evet,evet,Teknoloji
+Formatlı,7,Maraton koşucuları için doğru beslenme rehberi yayımlandı,Sağlık,Sağlık,evet,evet,Sağlık
+Formatlı,8,Elektrikli otomobil satışları geçen yıla göre iki katına çıktı,Ekonomi,Ekonomi,evet,evet,Ekonomi
+Formatlı,9,Siber saldırı nedeniyle bankanın mobil uygulaması 6 saat boyunca çöktü,Teknoloji,Teknoloji,evet,evet,Teknoloji
+Formatlı,10,Basketbolda sezonun en uzun galibiyet serisi 14 maça ulaştı,Spor,Spor,evet,evet,Spor
