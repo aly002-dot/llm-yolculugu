@@ -158,9 +158,29 @@ def parcalara_bol(metin: str, boy: int = PARCA_BOYU) -> list[str]:
     return parcalar
 
 
+def kalinlari_sadelestir(satir: str) -> str:
+    """Model kalın yazıyı abartırsa düzeltir: anahtar kavramlar satırında kalın yok,
+    her maddede yalnızca ilk kalın ifade kalır."""
+    baslangic = re.match(r"\*\*Anahtar kavramlar:\*\*", satir, re.IGNORECASE)
+    if baslangic:
+        return baslangic.group(0) + satir[baslangic.end():].replace("**", "")
+    if satir.startswith("- "):
+        ilk = True
+
+        def birak_ya_da_sil(eslesme: re.Match) -> str:
+            nonlocal ilk
+            if ilk:
+                ilk = False
+                return eslesme.group(0)
+            return eslesme.group(1)
+
+        return re.sub(r"\*\*(.+?)\*\*", birak_ya_da_sil, satir)
+    return satir
+
+
 def duzenle(ozet: str) -> str:
     """Model çıktısının düzenini garantiler: başlıkların etrafında birer boş satır,
-    maddeler arasında boşluk yok, fazla boş satır ve kod bloğu işaretleri yok."""
+    maddeler arasında boşluk yok, fazla boş satır, kod bloğu işareti ve fazla kalın yazı yok."""
     satirlar = [s.rstrip() for s in ozet.strip().splitlines()]
     if satirlar and satirlar[0].startswith("```"):
         satirlar = satirlar[1:]
@@ -181,7 +201,7 @@ def duzenle(ozet: str) -> str:
             if sonuc and not sonuc[-1] and len(sonuc) > 1 \
                     and sonuc[-2].startswith("- ") and satir.startswith("- "):
                 sonuc.pop()  # iki madde arasındaki boş satırı sil
-            sonuc.append(satir)
+            sonuc.append(kalinlari_sadelestir(satir))
     while sonuc and not sonuc[-1]:
         sonuc.pop()
     return "\n".join(sonuc) + "\n"
