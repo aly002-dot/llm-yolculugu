@@ -1,0 +1,32 @@
+{
+  // Ctrl+Shift+P > "Tasks: Run Task" ile bu görevleri tek tıkla çalıştırabilirsin.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Proje 2: Ana testi çalıştır",
+      "type": "shell",
+      "command": "python calistir.py",
+      "options": { "cwd": "${workspaceFolder}/02-prompt-atolyesi" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Proje 2: Tekrar testi (temperature)",
+      "type": "shell",
+      "command": "python calistir.py --tekrar",
+      "options": { "cwd": "${workspaceFolder}/02-prompt-atolyesi" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Proje 3: Açık dosyayı özetle",
+      "type": "shell",
+      "command": "python \"${workspaceFolder}/03-metin-araci/ozetle.py\" \"${file}\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "Proje 3: Açık dosyayla temperature deneyi",
+      "type": "shell",
+      "command": "python \"${workspaceFolder}/03-metin-araci/ozetle.py\" \"${file}\" --deney",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# 1.x sürümü bilerek seçildi: 2.x sürümleri temperature ayarını artık göndermiyor,
+# oysa iki projede de temperature deneyi var. Ayrıntı: README.md > "Model ve sürüm seçimi".
+anthropic>=1.17,<2
+python-dotenv>=1.0

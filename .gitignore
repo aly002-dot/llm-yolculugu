@@ -1,0 +1,10 @@
+# Gizli bilgiler (API anahtarı) asla GitHub'a gitmesin
+.env
+
+# Python'un ürettiği geçici dosyalar
+__pycache__/
+*.pyc
+.venv/
+
+# Sadece senin için hazırlık notu (repoya gitmez)
+sohbet-hazirlik.md
