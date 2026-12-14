@@ -9,7 +9,7 @@ Aracı 5 gerçek metinle dene ve her çıktıdan sonra promptu bir kez iyileşti
 | v3 | `02-sanayi-devrimi.txt` | v2 işe yaradı, tarihler (1733, 1769, 1814, 1838) artık özette. Ama notta "sınavda kesin çıkar" diye işaretlenmiş Osmanlı'ya etkisi tek maddeye inmiş. Bir maddede "sermaye" iki kez geçiyor. | Yeni kural: notta "sınavda çıkar", "önemli", "dikkat" gibi işaretlenmiş kısımlar kısaltılmasın, kendi alt başlığında daha ayrıntılı verilsin. |
 | v4 | `03-algoritma-karmasikligi.txt` | v3 işe yaradı, "Hocanın Vurguladığı Önemli Noktalar" ayrı bölüm oldu. Ama özet hedefin çok üstüne çıktı (175 kelime, notun %50'si; hedef %25-35). Bir maddede iki kalın ifade var. | Yeni 7. kural: hedef uzunluğa kesinlikle uyulsun, sınır aşılacaksa en az önemli maddeler çıkarılsın. |
 | v5 | `04-enflasyon.txt` | v4 **işe yaramadı**, özet daha da uzadı (188 kelime, %62). Sebep: biçim kuralları (3-5 bölüm × 2-5 madde × 20 kelime) zaten hedefin üstünde; model uzunluk talimatı yerine biçim kurallarını izliyor. Formül de biraz değişmiş ("önceki dönemsel endeks"). | Bölüm ve madde sınırları küçültüldü: 3-4 bölüm, bölüm başına 2-4 madde, maddede en fazla 12 kelime. |
-| v6 | `05-newton-yasalari.txt` | | |
+| v6 | `05-newton-yasalari.txt` | v5 işe yaradı, uzunluk hedefe indi (76 kelime, %24) ve formüller (F_net = m · a, G = m · g, Fs = k · N) özette. Ama kalın yazı anlamsız kelimelere uygulanmış: "**hesaplanır**", "**ile bulunur**", "**çizilmelidir**". | 5. kural netleştirildi: kalın yazı yalnızca kavram, terim ve formüllere; fiillere ve sıradan kelimelere asla. |
 
 ## Çıktıda neye bakmalı?
 
