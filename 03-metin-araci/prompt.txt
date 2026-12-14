@@ -8,7 +8,7 @@ Biçim kuralları:
 3. Ardından 3-5 alt bölüm gelsin. Her bölüm "## " ile başlayan kısa bir başlık ve altında 2-5 maddeden oluşsun.
 4. Her madde "- " ile başlasın, tek satır olsun ve en fazla 20 kelime içersin.
 5. Önemli terimleri **kalın** yaz, ama bir maddede en fazla bir kalın ifade olsun.
-6. Formülleri, tarihleri ve sayıları notta geçtiği gibi koru.
+6. Notta formül, denklem, tarih veya önemli bir sayı varsa bunları özete mutlaka al ve notta geçtiği gibi yaz.
 
 İçerik kuralları:
 - Yalnızca notta yazan bilgileri kullan. Notta olmayan bilgi, örnek veya yorum ekleme.
